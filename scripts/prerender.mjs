@@ -73,7 +73,7 @@ function preloadTags(routePath) {
 const HTML_OPEN = '<html lang="en" class="first-paint">';
 if (!template.includes(HTML_OPEN)) throw new Error(`index.html must open with ${HTML_OPEN}`);
 // Arabic body and heading faces; Latin text on those pages keeps the brand fonts.
-const ARABIC_FONT_PRELOADS = ['/fonts/plex-arabic-400.woff2', '/fonts/naskh-arabic-variable.woff2'].map(
+const ARABIC_FONT_PRELOADS = ['/fonts/readex-pro-arabic-variable.woff2', '/fonts/alexandria-arabic-variable.woff2'].map(
   (href) => `<link rel="preload" as="font" type="font/woff2" href="${href}" crossorigin />`,
 );
 
