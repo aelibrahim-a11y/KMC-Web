@@ -42,7 +42,7 @@ const AnimatedCounter = ({ value, target, suffix = "" }: { value: number; target
       <div className="font-display text-3xl sm:text-4xl md:text-5xl text-blue mb-2 font-bold select-none whitespace-nowrap flex items-baseline justify-center gap-1">
         <span>{count.toLocaleString("en-US")}</span>
         {suffix && (
-          <span className="text-lg sm:text-xl md:text-2xl font-semibold text-blue/85">
+          <span className="text-lg sm:text-xl md:text-2xl font-semibold text-blue-ink">
             {suffix.trim()}
           </span>
         )}
