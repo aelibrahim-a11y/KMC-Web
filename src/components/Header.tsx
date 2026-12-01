@@ -7,7 +7,7 @@ import { findRoute, publicPath } from "@/src/seo/routes";
 
 const navLinksAr = [
   { name: "عزل الأسطح", path: "/ar/roof-waterproofing" },
-  { name: "معالجة النش", path: "/ar/damp-treatment" },
+  { name: "معالجة النشّ", path: "/ar/damp-treatment" },
   { name: "كشف التسرّب", path: "/ar/leak-detection" },
   { name: "تواصل معنا", path: "/ar/contact" },
 ];
@@ -124,7 +124,7 @@ export default function Header() {
               isArabic ? "text-sm font-semibold" : "text-[10px] font-bold uppercase tracking-[0.25em]"
             )}
           >
-            {isArabic ? "اطلب كشف" : "Enquire"}
+            {isArabic ? "اطلب كشفاً" : "Enquire"}
           </Link>
         </nav>
 
@@ -150,7 +150,7 @@ export default function Header() {
           >
             <div className="flex justify-between items-center mb-16">
               <img src="/logo-header.webp" alt="KMC" width={640} height={237} className="h-16 w-auto" />
-              <button onClick={() => setIsMobileMenuOpen(false)} aria-label={isArabic ? "سكّر القائمة" : "Close menu"} className="text-ink">
+              <button onClick={() => setIsMobileMenuOpen(false)} aria-label={isArabic ? "أغلق القائمة" : "Close menu"} className="text-ink">
                 <X size={32} />
               </button>
             </div>

@@ -18,25 +18,25 @@ const LANDMARKS = [
     match: /^AUBMC$/i,
     to: "/projects/aubmc",
     en: { name: "AUBMC", label: "American University of Beirut Medical Center", summary: "Roof waterproofing at the medical center on Bliss Street, Beirut." },
-    ar: { name: "AUBMC", label: "المركز الطبي في الجامعة الأميركية في بيروت", summary: "عزل سطح المركز الطبي بشارع بلس، بيروت." },
+    ar: { name: "AUBMC", label: "المركز الطبي في الجامعة الأميركية في بيروت", summary: "عزل سطح المركز الطبي في شارع بلس، بيروت." },
   },
   {
     match: /^Palais De Justice$/i,
     to: "/projects/palais-de-justice",
     en: { name: "Palais de Justice", label: "Ministry of Public Works", summary: "Roof waterproofing at the courthouses of Beirut, Tripoli and Zahleh." },
-    ar: { name: "قصر العدل", label: "وزارة الأشغال العامة", summary: "عزل أسطح قصور العدل ببيروت وطرابلس وزحلة." },
+    ar: { name: "قصر العدل", label: "وزارة الأشغال العامة", summary: "عزل أسطح قصور العدل في بيروت وطرابلس وزحلة." },
   },
   {
     match: /^(New )?Starco BLG$/i,
     to: "/projects/starco",
     en: { name: "Starco", label: "Commercial, Beirut", summary: "Roofs and joints of the Starco building, then of New Starco." },
-    ar: { name: "ستاركو", label: "مبنى تجاري، بيروت", summary: "عزل أسطح ووصلات مبنى ستاركو، وبعدها ستاركو الجديد." },
+    ar: { name: "ستاركو", label: "مبنى تجاري، بيروت", summary: "عزل الأسطح والفواصل في مبنى ستاركو، ثم في مبنى ستاركو الجديد." },
   },
   {
     match: /^Regie Lebanon$/i,
     to: "/projects/regie-liban",
     en: { name: "Régie Liban", label: "Government", summary: "Roof waterproofing in Batroun, then at the Tripoli, Ghazieh and Hadath sites." },
-    ar: { name: "الريجي", label: "مؤسسة رسمية", summary: "عزل السطح بالبترون، وبعدها بمواقع طرابلس والغازية والحدث." },
+    ar: { name: "الريجي", label: "مؤسسة عامة", summary: "عزل السطح في البترون، ثم في مواقع طرابلس والغازية والحدث." },
   },
 ];
 
@@ -55,7 +55,7 @@ const UI = {
   ar: {
     eyebrow: "من سجلّ المشاريع",
     heading: "مشاريع بارزة",
-    all: (n: number) => `كل المشاريع (${n}) · بالإنكليزية`,
+    all: (n: number) => `جميع المشاريع (${n}) · بالإنكليزية`,
     years: "السنوات",
     year: "السنة",
     area: "المساحة",
