@@ -24,7 +24,7 @@ export default function NotFound() {
             <Link
               key={link.path}
               to={link.path}
-              className="px-8 py-4 border border-blue-soft text-xs font-bold uppercase tracking-[0.25em] text-ink hover:border-blue hover:text-blue transition-colors rounded-sm"
+              className="px-8 py-4 border border-blue-soft text-xs font-bold uppercase tracking-[0.25em] text-ink hover:border-blue hover:text-blue-ink transition-colors rounded-sm"
             >
               {link.name}
             </Link>

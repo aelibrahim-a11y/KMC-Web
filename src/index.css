@@ -57,6 +57,13 @@ html.first-paint main > * {
   --color-gold: #C99752;
   --color-gold-soft: #E5C893;
 
+  /* Text-only shades for small type on the cream backgrounds. The colours above
+     stay for lines, fills, large headings and text on dark panels; these meet
+     WCAG AA (4.5:1) on paper, paper-2 and white. */
+  --color-ink-mute: #656E7A;
+  --color-gold-ink: #8C6428;
+  --color-blue-ink: #2C6E95;
+
   --font-display: "Fraunces", serif;
   --font-body: "Manrope", sans-serif;
 
@@ -79,7 +86,7 @@ html.first-paint main > * {
 
 @layer components {
   .eyebrow {
-    @apply text-[11px] font-bold uppercase tracking-[0.32em] text-gold flex items-center gap-4;
+    @apply text-[11px] font-bold uppercase tracking-[0.32em] text-gold-ink flex items-center gap-4;
   }
   
   .eyebrow::before {

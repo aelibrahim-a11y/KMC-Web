@@ -81,7 +81,7 @@ export default function Header() {
                 "text-xs font-bold uppercase tracking-[0.2em] transition-colors",
                 onHero
                   ? "text-paper/90 hover:text-white"
-                  : cn("hover:text-blue", location.pathname === link.path ? "text-blue" : "text-ink-soft")
+                  : cn("hover:text-blue-ink", location.pathname === link.path ? "text-blue-ink" : "text-ink-soft")
               )}
             >
               {link.name}
@@ -89,7 +89,7 @@ export default function Header() {
           ))}
           <Link
             to="/contact"
-            className="px-6 py-3 bg-blue text-white text-[10px] font-bold uppercase tracking-[0.25em] rounded-sm hover:bg-blue-deep transition-all transform active:scale-95 ml-4"
+            className="px-6 py-3 bg-blue-deep text-white text-[10px] font-bold uppercase tracking-[0.25em] rounded-sm hover:bg-ink transition-all transform active:scale-95 ml-4"
           >
             Enquire
           </Link>
@@ -139,7 +139,7 @@ export default function Header() {
               ))}
             </div>
             <div className="mt-auto border-t border-blue-soft pt-8">
-              <p className="text-xs uppercase tracking-widest text-ink-faint mb-4">Official Monograph</p>
+              <p className="text-xs uppercase tracking-widest text-ink-mute mb-4">Official Monograph</p>
               <p className="font-display italic text-blue text-2xl">Since 1971</p>
             </div>
           </motion.div>

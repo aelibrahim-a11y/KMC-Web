@@ -2,6 +2,9 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Info, HelpCircle, HardHat, FileText, CheckCircle2, ListFilter, ArrowRight } from "lucide-react";
 
+/** Layers with a dark fill: their labels are white, everything else uses ink. */
+const DARK_LAYERS = new Set(["drain-board", "sika-membrane", "waterstop", "sump-pump"]);
+
 interface Layer {
   id: string;
   name: string;
@@ -59,7 +62,7 @@ const BLUEPRINTS: BlueprintConfig[] = [
         role: "Primary Elastic Dry Envelope",
         spec: "Elastomeric, fiber-reinforced dual-component waterproofing polymer tiles slurry, applied in 2 continuous coats (2.2mm DFT).",
         kmcTip: "KMC signature application: resists up to 5 bars of physical groundwater backpressure and bridges structural micro-cracks.",
-        colorClass: "bg-blue/90 border-blue border-l-4 border-l-gold",
+        colorClass: "bg-blue-deep border-blue border-l-4 border-l-gold",
         hoverColorClass: "bg-blue border-blue-deep border-l-4 border-l-gold-soft",
         height: 32,
         offsetY: 72
@@ -211,10 +214,10 @@ export default function BlueprintDiagram() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-blue-mist pb-8 mb-8">
         <div>
           <div className="flex items-center gap-3 mb-2">
-            <span className="px-2.5 py-1 bg-blue/10 border border-blue-soft text-blue text-[9px] font-mono font-bold uppercase tracking-wider rounded-sm">
+            <span className="px-2.5 py-1 bg-blue/10 border border-blue-soft text-blue-ink text-[9px] font-mono font-bold uppercase tracking-wider rounded-sm">
               Specification Blueprint
             </span>
-            <span className="text-[10px] font-mono text-ink-faint uppercase font-bold tracking-widest">
+            <span className="text-[10px] font-mono text-ink-mute uppercase font-bold tracking-widest">
               BS 8102:2009 Standards
             </span>
           </div>
@@ -235,7 +238,7 @@ export default function BlueprintDiagram() {
               }}
               className={`px-4 py-2 text-[10px] font-bold uppercase tracking-widest rounded-sm transition-all border whitespace-nowrap ${
                 selectedTab === b.id
-                  ? "bg-blue text-white border-blue shadow-md shadow-blue/15"
+                  ? "bg-blue-deep text-white border-blue shadow-md shadow-blue/15"
                   : "bg-paper text-ink-soft border-blue-soft/20 hover:border-blue-soft hover:bg-blue-mist"
               }`}
             >
@@ -255,7 +258,7 @@ export default function BlueprintDiagram() {
               {currentBlueprint.title}
             </h4>
             <p className="text-[11px] text-ink-soft mt-1 leading-snug">
-              {currentBlueprint.sub} · <span className="font-mono text-blue font-semibold">{currentBlueprint.standard}</span>
+              {currentBlueprint.sub} · <span className="font-mono text-blue-ink font-semibold">{currentBlueprint.standard}</span>
             </p>
           </div>
 
@@ -277,7 +280,7 @@ export default function BlueprintDiagram() {
             {/* Simulated Water direction label */}
             <div className="absolute top-4 left-4 z-10 flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-blue animate-ping" />
-              <span className="font-mono text-[8px] uppercase text-blue font-bold tracking-widest bg-blue/5 border border-blue/20 px-1.5 py-0.5 rounded-sm">
+              <span className="font-mono text-[8px] uppercase text-blue-ink font-bold tracking-widest bg-blue/5 border border-blue/20 px-1.5 py-0.5 rounded-sm">
                 Hydrostatic Exposure Face
               </span>
             </div>
@@ -305,7 +308,7 @@ export default function BlueprintDiagram() {
                         className={`w-full border-2 rounded-sm transition-all duration-300 cursor-pointer flex flex-col justify-center px-4 relative group ${
                           isActive
                             ? `${layer.hoverColorClass} scale-[1.03] shadow-md z-30 ring-1 ring-gold/40`
-                            : `${layer.colorClass} opacity-85 hover:opacity-100 hover:scale-[1.01]`
+                            : `${layer.colorClass} opacity-95 hover:opacity-100 hover:scale-[1.01]`
                         }`}
                       >
                         {/* Interactive Layer Visual Texture Indicators */}
@@ -321,7 +324,7 @@ export default function BlueprintDiagram() {
 
                         <div className="flex items-center justify-between pointer-events-none">
                           <span className={`font-display text-[11px] font-bold ${
-                            layer.id === "sika-membrane" || layer.id === "sump-pump" ? "text-white" : "text-ink"
+                            DARK_LAYERS.has(layer.id) ? "text-white" : "text-ink"
                           }`}>
                             {layer.name}
                           </span>
@@ -330,7 +333,7 @@ export default function BlueprintDiagram() {
                           <div className={`w-4 h-4 rounded-full border flex items-center justify-center transition-transform ${
                             isActive ? "bg-gold border-gold scale-125 text-ink" : "bg-white/20 border-ink/10 text-ink/40 group-hover:bg-white group-hover:scale-110"
                           }`}>
-                            <span className="text-[8px] font-mono font-bold">i</span>
+                            <span aria-hidden="true" className="text-[8px] font-mono font-bold">i</span>
                           </div>
                         </div>
 
@@ -347,7 +350,7 @@ export default function BlueprintDiagram() {
 
             {/* Guide Tip under the canvas */}
             <div className="mt-2 text-center pointer-events-none">
-              <span className="text-[9px] font-mono text-ink-faint uppercase font-semibold">
+              <span className="text-[9px] font-mono text-ink-mute uppercase font-semibold">
                 Hover or Tap layers above to audit specific mechanics
               </span>
             </div>
@@ -361,20 +364,20 @@ export default function BlueprintDiagram() {
           <div className="space-y-6">
             <div className="flex items-start justify-between gap-4 border-b border-blue-mist pb-4">
               <div>
-                <span className="text-[10px] font-mono text-gold-soft uppercase tracking-widest font-bold">
+                <span className="text-[10px] font-mono text-gold-ink uppercase tracking-widest font-bold">
                   Material Spec Sheet
                 </span>
                 <h4 className="font-display font-bold text-xl text-ink leading-tight mt-1">
                   {activeDetailLayer.name}
                 </h4>
               </div>
-              <span className="px-2.5 py-1 bg-blue-mist-soft border border-blue-soft/20 font-mono text-[9px] font-bold text-blue uppercase tracking-widest rounded-sm">
+              <span className="px-2.5 py-1 bg-blue-mist-soft border border-blue-soft/20 font-mono text-[9px] font-bold text-blue-ink uppercase tracking-widest rounded-sm">
                 Layer {currentBlueprint.layers.findIndex(l => l.id === activeDetailLayer.id) + 1} of {currentBlueprint.layers.length}
               </span>
             </div>
 
             <div>
-              <p className="text-[10px] uppercase font-mono tracking-widest text-ink-faint font-bold mb-2">
+              <p className="text-[10px] uppercase font-mono tracking-widest text-ink-mute font-bold mb-2">
                 Mechanical Core Action (Role)
               </p>
               <div className="flex items-center gap-2 bg-blue-mist-soft px-3 py-2 rounded-sm border border-blue-soft/10 text-xs font-semibold text-ink">
@@ -384,7 +387,7 @@ export default function BlueprintDiagram() {
             </div>
 
             <div>
-              <p className="text-[10px] uppercase font-mono tracking-widest text-ink-faint font-bold mb-2">
+              <p className="text-[10px] uppercase font-mono tracking-widest text-ink-mute font-bold mb-2">
                 Unified Tender Specification
               </p>
               <p className="text-sm text-ink-soft leading-relaxed font-mono bg-paper p-3 rounded-sm border border-blue-soft/20 whitespace-pre-wrap">
@@ -393,7 +396,7 @@ export default function BlueprintDiagram() {
             </div>
 
             <div>
-              <p className="text-[11px] uppercase font-mono tracking-widest text-gold-soft font-bold mb-2 flex items-center gap-1.5">
+              <p className="text-[11px] uppercase font-mono tracking-widest text-gold-ink font-bold mb-2 flex items-center gap-1.5">
                 <HardHat className="w-3.5 h-3.5 shrink-0" />
                 The KMC Professional Standard
               </p>
@@ -403,7 +406,7 @@ export default function BlueprintDiagram() {
             </div>
           </div>
 
-          <div className="mt-8 pt-6 border-t border-blue-mist flex items-center justify-between text-[10px] text-ink-faint uppercase font-bold tracking-widest">
+          <div className="mt-8 pt-6 border-t border-blue-mist flex items-center justify-between text-[10px] text-ink-mute uppercase font-bold tracking-widest">
             <span className="flex items-center gap-1 text-green-700">
               <CheckCircle2 className="w-3.5 h-3.5" /> Certified Assembly
             </span>
@@ -418,7 +421,7 @@ export default function BlueprintDiagram() {
 
       {/* BS 8102 Summary note callout block under the diagram */}
       <div className="mt-8 bg-paper-2 border border-blue-soft/30 p-4 rounded-sm flex items-start gap-4">
-        <Info className="w-5 h-5 text-blue shrink-0 mt-0.5" />
+        <Info className="w-5 h-5 text-blue-ink shrink-0 mt-0.5" />
         <div>
           <h5 className="text-xs font-bold text-ink uppercase tracking-wider">
             About British Standard BS 8102:2009 Regulations Compliance

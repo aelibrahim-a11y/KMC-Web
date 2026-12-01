@@ -78,8 +78,8 @@ export default function Work() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
             <div>
               <div className="flex items-center gap-3 mb-6">
-                <FileSpreadsheet className="text-blue w-5 h-5" />
-                <span className="text-[11px] uppercase tracking-[0.4em] font-bold text-blue">The Archive Registry</span>
+                <FileSpreadsheet className="text-blue-ink w-5 h-5" />
+                <span className="text-[11px] uppercase tracking-[0.4em] font-bold text-blue-ink">The Archive Registry</span>
               </div>
               <h1 className="text-5xl md:text-8xl text-ink leading-[0.9] font-bold">
                 Waterproofing<br />
@@ -89,11 +89,11 @@ export default function Work() {
             
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-12 border-l border-blue-soft/30 pl-6 sm:pl-8 max-w-md w-full shrink-0">
               <div>
-                <span className="text-[10px] uppercase tracking-widest text-ink-faint font-bold block mb-1 whitespace-nowrap">Total Monitored Projects</span>
+                <span className="text-[10px] uppercase tracking-widest text-ink-mute font-bold block mb-1 whitespace-nowrap">Total Monitored Projects</span>
                 <span className="font-mono text-xl sm:text-2xl md:text-3xl font-bold text-ink whitespace-nowrap block">{loading ? "..." : `${projects.length} Records`}</span>
               </div>
               <div>
-                <span className="text-[10px] uppercase tracking-widest text-ink-faint font-bold block mb-1 whitespace-nowrap">Total Insulated Area</span>
+                <span className="text-[10px] uppercase tracking-widest text-ink-mute font-bold block mb-1 whitespace-nowrap">Total Insulated Area</span>
                 <span className="font-mono text-xl sm:text-2xl md:text-3xl font-bold text-blue whitespace-nowrap block">
                   {loading ? "..." : `${stats.totalArea.toLocaleString("en-US")} m²`}
                 </span>
@@ -122,13 +122,13 @@ export default function Work() {
           
           {/* Action: Search input */}
           <div className="relative flex-1 max-w-xl">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-ink-faint w-4 h-4" />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-ink-mute w-4 h-4" />
             <input
               type="text"
               placeholder="Search by name, district, specific waterproofing system, or lead rep..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-paper pl-12 pr-4 py-3.5 rounded-sm border border-blue-soft/40 outline-none text-sm text-ink placeholder:text-ink-faint focus:border-blue focus:ring-1 focus:ring-blue transition-all"
+              className="w-full bg-paper pl-12 pr-4 py-3.5 rounded-sm border border-blue-soft/40 outline-none text-sm text-ink placeholder:text-ink-mute focus:border-blue focus:ring-1 focus:ring-blue transition-all"
             />
           </div>
 
@@ -141,7 +141,7 @@ export default function Work() {
                 className={cn(
                   "px-4 py-2 rounded-sm text-[10px] font-bold uppercase tracking-widest transition-all whitespace-nowrap",
                   selectedSector === s 
-                    ? "bg-blue text-white shadow-md shadow-blue/10" 
+                    ? "bg-blue-deep text-white shadow-md shadow-blue/10" 
                     : "bg-paper text-ink-soft border border-blue-soft/20 hover:border-blue-soft hover:bg-blue-mist"
                 )}
               >
@@ -171,15 +171,16 @@ export default function Work() {
               <p className="text-lg text-ink-soft mb-2">No archive entries match your parameters.</p>
               <button 
                 onClick={() => { setSearchQuery(""); setSelectedSector("All"); }}
-                className="text-xs font-bold uppercase tracking-widest text-blue underline"
+                className="text-xs font-bold uppercase tracking-widest text-blue-ink underline"
               >
                 Reset Filter Indexes
               </button>
             </div>
           ) : (
             <div>
+              <h2 className="sr-only">Projects in the ledger</h2>
               {/* Header Titles visible on desktop */}
-              <div className="hidden md:grid grid-cols-12 gap-4 px-8 py-4 border-b border-ink/10 text-[10px] uppercase font-bold tracking-widest text-ink-faint bg-paper-2">
+              <div className="hidden md:grid grid-cols-12 gap-4 px-8 py-4 border-b border-ink/10 text-[10px] uppercase font-bold tracking-widest text-ink-mute bg-paper-2">
                 <div className="col-span-1">Year</div>
                 <div className="col-span-4">Structure / Reference Site</div>
                 <div className="col-span-2">Sector</div>
@@ -207,17 +208,17 @@ export default function Work() {
                       >
                         {/* Year */}
                         <div className="md:col-span-1 flex items-center gap-2">
-                          <Calendar className="w-3.5 h-3.5 text-blue/60 md:hidden" />
-                          <span className="font-mono text-[11px] sm:text-xs md:text-sm font-black text-blue md:text-ink bg-blue/10 md:bg-transparent px-2.5 py-0.5 md:p-0 rounded-sm border border-blue-soft/30 md:border-0 leading-none block">
+                          <Calendar className="w-3.5 h-3.5 text-blue-ink/60 md:hidden" />
+                          <span className="font-mono text-[11px] sm:text-xs md:text-sm font-black text-blue-ink md:text-ink bg-blue/10 md:bg-transparent px-2.5 py-0.5 md:p-0 rounded-sm border border-blue-soft/30 md:border-0 leading-none block">
                             {project.year}
                           </span>
                         </div>
 
                         {/* Name and Location */}
                         <div className="md:col-span-4 pr-0 md:pr-4 w-full">
-                          <h4 className="font-display text-base sm:text-[17px] md:text-base text-ink group-hover:text-blue font-bold transition-colors leading-tight mb-1">
+                          <h3 className="font-display text-base sm:text-[17px] md:text-base text-ink group-hover:text-blue-ink font-bold transition-colors leading-tight mb-1">
                             {project.name}
-                          </h4>
+                          </h3>
                           <div className="text-xs text-ink-soft flex items-center gap-1">
                             <MapPin className="w-3.5 h-3.5 shrink-0 text-gold-soft" />
                             <span>{project.location}</span>
@@ -234,7 +235,7 @@ export default function Work() {
                         {/* Area */}
                         <div className="md:col-span-2 text-left md:text-right w-full">
                           <span className="font-mono text-xs font-semibold text-ink flex md:block items-center gap-2">
-                            <span className="text-[10px] uppercase font-bold text-ink-faint md:hidden">Area:</span>
+                            <span className="text-[10px] uppercase font-bold text-ink-mute md:hidden">Area:</span>
                             <span>{project.area_m2 ? `${project.area_m2.toLocaleString("en-US")} m²` : "—"}</span>
                           </span>
                         </div>
@@ -242,14 +243,14 @@ export default function Work() {
                         {/* System Summary */}
                         <div className="md:col-span-3 flex items-center justify-between gap-4 w-full">
                           <div className="flex flex-col md:block truncate pr-2">
-                            <span className="text-[10px] uppercase font-bold text-ink-faint md:hidden mb-0.5">System Spec:</span>
+                            <span className="text-[10px] uppercase font-bold text-ink-mute md:hidden mb-0.5">System Spec:</span>
                             <span className="text-xs text-ink-soft truncate md:max-w-[200px]" title={project.system}>
                               {project.system}
                             </span>
                           </div>
                           
                           {/* Chevron icon indicating expansion */}
-                          <div className="p-1.5 rounded-full bg-blue/5 border border-blue-soft/20 text-ink-faint group-hover:text-blue transition-colors shrink-0 flex items-center justify-center">
+                          <div className="p-1.5 rounded-full bg-blue/5 border border-blue-soft/20 text-ink-mute group-hover:text-blue-ink transition-colors shrink-0 flex items-center justify-center">
                             {isExpanded ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
                           </div>
                         </div>
@@ -270,20 +271,20 @@ export default function Work() {
                               {/* Left Technical details block */}
                               <div className="col-span-12 md:col-span-8 space-y-4">
                                 <div>
-                                  <h4 className="text-[10px] uppercase font-bold tracking-widest text-ink-faint mb-2 flex items-center gap-2">
-                                    <Layers className="w-3.5 h-3.5 text-blue" />
+                                  <p className="text-[10px] uppercase font-bold tracking-widest text-ink-mute mb-2 flex items-center gap-2">
+                                    <Layers className="w-3.5 h-3.5 text-blue-ink" />
                                     Specific Waterproofing system & Application System
-                                  </h4>
+                                  </p>
                                   <p className="text-sm font-display text-ink font-bold leading-relaxed bg-paper p-4 rounded-sm border border-blue-soft/10">
                                     {project.system}
                                   </p>
                                 </div>
 
                                 <div>
-                                  <h4 className="text-[10px] uppercase font-bold tracking-widest text-ink-faint mb-2 flex items-center gap-2">
-                                    <SquareStack className="w-3.5 h-3.5 text-blue" />
+                                  <p className="text-[10px] uppercase font-bold tracking-widest text-ink-mute mb-2 flex items-center gap-2">
+                                    <SquareStack className="w-3.5 h-3.5 text-blue-ink" />
                                     Scope of Works Documented
-                                  </h4>
+                                  </p>
                                   <p className="text-sm font-mono text-ink-soft bg-paper p-4 rounded-sm border border-blue-soft/10 whitespace-pre-wrap">
                                     {project.scope_raw || "Standard application guidelines in accordance with manufacturer technical bulletins."}
                                   </p>
@@ -293,7 +294,7 @@ export default function Work() {
                               {/* Right Technical block (Representative details) */}
                               <div className="col-span-12 md:col-span-4 bg-paper/80 p-6 rounded-sm border border-blue-soft/30 flex flex-col justify-between">
                                 <div>
-                                  <h5 className="text-[9px] uppercase font-bold tracking-widest text-ink-faint mb-4 block">Certified Representative Reference</h5>
+                                  <p className="text-[9px] uppercase font-bold tracking-widest text-ink-mute mb-4 block">Certified Representative Reference</p>
                                   <div className="flex items-start gap-3">
                                     <HardHat className="w-5 h-5 text-gold-soft shrink-0 mt-0.5" />
                                     <div>
@@ -311,7 +312,7 @@ export default function Work() {
                                   <span className="flex items-center gap-1 text-[9px] uppercase font-bold tracking-widest text-green-700">
                                     <ShieldCheck className="w-4 h-4" /> Integrity Active
                                   </span>
-                                  <span className="font-mono text-[9px] text-ink-faint uppercase">
+                                  <span className="font-mono text-[9px] text-ink-mute uppercase">
                                     Record ID #{project.id.toUpperCase()}
                                   </span>
                                 </div>
@@ -347,7 +348,7 @@ export default function Work() {
           <div className="lg:col-span-4 flex justify-start lg:justify-end">
             <div className="border border-paper/15 p-8 rounded-sm text-left max-w-sm bg-ink-2">
               <span className="font-display text-2xl font-bold text-white mb-2 block">Zero Failures</span>
-              <p className="text-xs text-ink-faint leading-relaxed">
+              <p className="text-xs text-paper/75 leading-relaxed">
                 By maintaining absolute brand neutrality and refusing third-party commissions from raw chemical manufacturers, we deliver designs governed solely by building survival.
               </p>
             </div>

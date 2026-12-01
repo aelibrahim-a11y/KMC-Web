@@ -38,6 +38,8 @@ const PAGE_SOURCES = {
   '/services': 'src/pages/Services.tsx',
   '/sectors': 'src/pages/Sectors.tsx',
   '/contact': 'src/pages/Contact.tsx',
+  '/legal': 'src/pages/Legal.tsx',
+  '/privacy': 'src/pages/Privacy.tsx',
   '/404': 'src/pages/NotFound.tsx',
 };
 const manifestPath = path.join(distDir, '.vite', 'manifest.json');
@@ -100,6 +102,49 @@ const sitemap = [
 ].join('\n');
 await fs.writeFile(path.join(distDir, 'sitemap.xml'), sitemap);
 console.log(`  wrote dist/sitemap.xml (${ROUTES.filter((r) => !r.noindex).length} URLs)`);
+
+// llms.txt: a plain-text summary for AI assistants, built from the same page list
+// and project ledger as the site, so it cannot drift out of date.
+const splitCsv = (line) => {
+  const out = []; let cur = ''; let quoted = false;
+  for (const ch of line) {
+    if (ch === '"') quoted = !quoted;
+    else if (ch === ',' && !quoted) { out.push(cur.trim()); cur = ''; }
+    else cur += ch;
+  }
+  out.push(cur.trim());
+  return out;
+};
+const ledger = (await fs.readFile(path.join(root, 'public', 'kmc_projects.csv'), 'utf8'))
+  .split(/\r?\n/).slice(1).filter((l) => l.trim()).map(splitCsv);
+const ledgerYears = ledger.map((r) => Number(r[2])).filter((y) => y > 1900);
+const ledgerArea = ledger.reduce((sum, r) => sum + (Number(String(r[4]).replace(/\D/g, '')) || 0), 0);
+const llms = [
+  '# Kassem Mansour Co. (KMC)',
+  '',
+  '> Architect-led waterproofing consultancy and contractor in Beirut, Lebanon, led by Eng. Kassem Mansour. Waterproofing in Lebanon since 1971.',
+  '',
+  '## Key facts',
+  '',
+  '- Full name: Kassem Mansour Co. Short name: KMC. Website: https://www.kmc-lb.com',
+  '- Location: Beirut, Lebanon. Works across Lebanon.',
+  '- Founder: Eng. Kassem Mansour, architect (B.Arch, Beirut Arab University), member of the Order of Engineers and Architects, Beirut.',
+  "- Independent: not a manufacturer's agent; chooses the waterproofing system for each building on its technical merit.",
+  '- Services: consultancy and specification; application and site supervision; leak diagnosis, flood testing and lifecycle audits.',
+  '- Systems: bituminous and self-adhered membranes, liquid-applied roofing, PVC and TPO membranes, bentonite, crystalline systems, epoxy and PU coatings, injection and crack repair.',
+  '- Sectors: healthcare, education, banking, government, commercial, hospitality, industrial and residential buildings; investigation of failed waterproofing.',
+  `- Project ledger: ${ledger.length} documented projects from ${Math.min(...ledgerYears)} to ${Math.max(...ledgerYears)}, about ${ledgerArea.toLocaleString('en-US')} m² of recorded area.`,
+  '- Landmark projects: AUBMC (American University of Beirut Medical Center); Palais de Justice courthouses in Beirut, Tripoli and Zahleh; the Starco building, Beirut; Régie Liban sites.',
+  '- Languages: Arabic, French, English.',
+  `- Contact: ${'+961 76 717 161'} (phone and WhatsApp), contact@kmc-lb.com`,
+  '',
+  '## Pages',
+  '',
+  ...ROUTES.filter((r) => !r.noindex).map((r) => `- [${r.label}](${absoluteUrl(r.path)}): ${r.description}`),
+  '',
+].join('\n');
+await fs.writeFile(path.join(distDir, 'llms.txt'), llms);
+console.log(`  wrote dist/llms.txt (${ledger.length} projects)`);
 
 // Build-only files that must not be deployed.
 await fs.rm(ssrDir, {recursive: true, force: true});

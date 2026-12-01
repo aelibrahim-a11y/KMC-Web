@@ -97,9 +97,9 @@ ${formData.details || "None provided"}
         </h1>
         <p className="text-ink-soft leading-relaxed max-w-xl mx-auto">
           Tell us about your project in five short steps, or reach Kassem Mansour Co. directly on{" "}
-          <a href="tel:+96176717161" className="text-blue font-bold whitespace-nowrap hover:text-blue-deep transition-colors">+961 76 717 161</a>{" "}
+          <a href="tel:+96176717161" className="text-blue-ink font-bold whitespace-nowrap hover:text-blue-deep transition-colors">+961 76 717 161</a>{" "}
           or{" "}
-          <a href="mailto:contact@kmc-lb.com" className="text-blue font-bold hover:text-blue-deep transition-colors">contact@kmc-lb.com</a>.
+          <a href="mailto:contact@kmc-lb.com" className="text-blue-ink font-bold hover:text-blue-deep transition-colors">contact@kmc-lb.com</a>.
         </p>
       </header>
 
@@ -129,7 +129,7 @@ ${formData.details || "None provided"}
               className="space-y-8"
             >
               <div className="space-y-2">
-                <span className="text-[10px] uppercase tracking-widest text-gold font-bold">{encouragements[0]}</span>
+                <span className="text-[10px] uppercase tracking-widest text-gold-ink font-bold">{encouragements[0]}</span>
                 <h2 className="text-4xl text-ink">What kind of project?</h2>
               </div>
               <div className="flex flex-wrap gap-4">
@@ -139,7 +139,7 @@ ${formData.details || "None provided"}
                     onClick={() => handleSelect("projectType", opt)}
                     className={cn(
                       "px-8 py-4 rounded-full border text-sm font-bold tracking-tight transition-all",
-                      formData.projectType === opt ? "bg-blue border-blue text-white" : "border-blue-mist text-ink-soft hover:border-blue"
+                      formData.projectType === opt ? "bg-blue-deep border-blue text-white" : "border-blue-mist text-ink-soft hover:border-blue"
                     )}
                   >
                     {opt}
@@ -158,7 +158,7 @@ ${formData.details || "None provided"}
               className="space-y-8"
             >
               <div className="space-y-2">
-                <span className="text-[10px] uppercase tracking-widest text-gold font-bold">{encouragements[1]}</span>
+                <span className="text-[10px] uppercase tracking-widest text-gold-ink font-bold">{encouragements[1]}</span>
                 <h2 className="text-4xl text-ink">What sector?</h2>
               </div>
               <div className="grid grid-cols-2 gap-4">
@@ -168,14 +168,14 @@ ${formData.details || "None provided"}
                     onClick={() => handleSelect("sector", opt)}
                     className={cn(
                       "px-6 py-4 rounded-full border text-sm font-bold tracking-tight transition-all",
-                      formData.sector === opt ? "bg-blue border-blue text-white" : "border-blue-mist text-ink-soft hover:border-blue"
+                      formData.sector === opt ? "bg-blue-deep border-blue text-white" : "border-blue-mist text-ink-soft hover:border-blue"
                     )}
                   >
                     {opt}
                   </button>
                 ))}
               </div>
-              <button onClick={prevStep} className="text-xs uppercase tracking-widest text-ink-faint flex items-center gap-2 pt-4">
+              <button onClick={prevStep} className="text-xs uppercase tracking-widest text-ink-mute flex items-center gap-2 pt-4">
                 <ArrowLeft size={14} /> Back
               </button>
             </motion.div>
@@ -190,7 +190,7 @@ ${formData.details || "None provided"}
               className="space-y-8"
             >
               <div className="space-y-2">
-                <span className="text-[10px] uppercase tracking-widest text-gold font-bold">{encouragements[2]}</span>
+                <span className="text-[10px] uppercase tracking-widest text-gold-ink font-bold">{encouragements[2]}</span>
                 <h2 className="text-4xl text-ink">When does the work need to happen?</h2>
               </div>
               <div className="flex flex-col gap-4">
@@ -200,14 +200,14 @@ ${formData.details || "None provided"}
                     onClick={() => handleSelect("timeline", opt)}
                     className={cn(
                       "px-8 py-5 rounded-sm border text-left text-sm font-bold tracking-tight transition-all",
-                      formData.timeline === opt ? "bg-blue border-blue text-white" : "border-blue-mist text-ink-soft hover:border-blue"
+                      formData.timeline === opt ? "bg-blue-deep border-blue text-white" : "border-blue-mist text-ink-soft hover:border-blue"
                     )}
                   >
                     {opt}
                   </button>
                 ))}
               </div>
-              <button onClick={prevStep} className="text-xs uppercase tracking-widest text-ink-faint flex items-center gap-2 pt-4">
+              <button onClick={prevStep} className="text-xs uppercase tracking-widest text-ink-mute flex items-center gap-2 pt-4">
                 <ArrowLeft size={14} /> Back
               </button>
             </motion.div>
@@ -222,12 +222,12 @@ ${formData.details || "None provided"}
               className="space-y-8"
             >
               <div className="space-y-2">
-                <span className="text-[10px] uppercase tracking-widest text-gold font-bold">{encouragements[3]}</span>
+                <span className="text-[10px] uppercase tracking-widest text-gold-ink font-bold">{encouragements[3]}</span>
                 <h2 className="text-4xl text-ink">How can we reach you?</h2>
               </div>
               <div className="space-y-6">
                 <div>
-                  <label className="block text-[10px] font-bold uppercase tracking-widest text-ink-faint mb-2">Full name (Required)</label>
+                  <label className="block text-[10px] font-bold uppercase tracking-widest text-ink-mute mb-2">Full name (Required)</label>
                   <input 
                     name="name"
                     value={formData.name}
@@ -237,7 +237,7 @@ ${formData.details || "None provided"}
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] font-bold uppercase tracking-widest text-ink-faint mb-2">Email (Required)</label>
+                  <label className="block text-[10px] font-bold uppercase tracking-widest text-ink-mute mb-2">Email (Required)</label>
                   <input 
                     name="email"
                     type="email"
@@ -249,7 +249,7 @@ ${formData.details || "None provided"}
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
-                    <label className="block text-[10px] font-bold uppercase tracking-widest text-ink-faint mb-2">Company / Firm</label>
+                    <label className="block text-[10px] font-bold uppercase tracking-widest text-ink-mute mb-2">Company / Firm</label>
                     <input 
                       name="company"
                       value={formData.company}
@@ -258,7 +258,7 @@ ${formData.details || "None provided"}
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] font-bold uppercase tracking-widest text-ink-faint mb-2">Phone</label>
+                    <label className="block text-[10px] font-bold uppercase tracking-widest text-ink-mute mb-2">Phone</label>
                     <input 
                       name="phone"
                       value={formData.phone}
@@ -267,18 +267,18 @@ ${formData.details || "None provided"}
                     />
                   </div>
                 </div>
-                <p className="text-[10px] text-ink-faint italic leading-relaxed">
+                <p className="text-[10px] text-ink-mute italic leading-relaxed">
                    We'll only use this to reply to your enquiry.
                 </p>
               </div>
               <div className="flex justify-between items-center pt-8">
-                <button onClick={prevStep} className="text-xs uppercase tracking-widest text-ink-faint flex items-center gap-2">
+                <button onClick={prevStep} className="text-xs uppercase tracking-widest text-ink-mute flex items-center gap-2">
                   <ArrowLeft size={14} /> Back
                 </button>
                 <button 
                   disabled={!isStep4Valid}
                   onClick={nextStep}
-                  className="px-10 py-4 bg-blue text-white text-xs font-bold uppercase tracking-widest rounded-sm disabled:opacity-30 disabled:cursor-not-allowed flex items-center gap-3 transition-all"
+                  className="px-10 py-4 bg-blue-deep text-white text-xs font-bold uppercase tracking-widest rounded-sm disabled:opacity-30 disabled:cursor-not-allowed flex items-center gap-3 transition-all"
                 >
                   Next <ArrowRight size={14} />
                 </button>
@@ -295,11 +295,11 @@ ${formData.details || "None provided"}
               className="space-y-8"
             >
               <div className="space-y-2">
-                <span className="text-[10px] uppercase tracking-widest text-gold font-bold">{encouragements[4]}</span>
+                <span className="text-[10px] uppercase tracking-widest text-gold-ink font-bold">{encouragements[4]}</span>
                 <h2 className="text-4xl text-ink">Anything else we should know?</h2>
               </div>
               <div>
-                <label className="block text-[10px] font-bold uppercase tracking-widest text-ink-faint mb-4">Project details (Optional)</label>
+                <label className="block text-[10px] font-bold uppercase tracking-widest text-ink-mute mb-4">Project details (Optional)</label>
                 <textarea 
                   name="details"
                   value={formData.details}
@@ -310,7 +310,7 @@ ${formData.details || "None provided"}
                 />
               </div>
               <div className="pt-8">
-                <span className="block text-[10px] font-bold uppercase tracking-widest text-ink-faint mb-4">Send to Eng. Kassem by</span>
+                <span className="block text-[10px] font-bold uppercase tracking-widest text-ink-mute mb-4">Send to Eng. Kassem by</span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <button
                     onClick={() => handleSubmit("email")}
@@ -320,12 +320,12 @@ ${formData.details || "None provided"}
                   </button>
                   <button
                     onClick={() => handleSubmit("whatsapp")}
-                    className="px-6 py-5 bg-blue text-white text-xs font-bold uppercase tracking-[0.2em] rounded-sm flex items-center justify-center gap-3 hover:bg-blue-deep transition-all shadow-xl"
+                    className="px-6 py-5 bg-blue-deep text-white text-xs font-bold uppercase tracking-[0.2em] rounded-sm flex items-center justify-center gap-3 hover:bg-ink transition-all shadow-xl"
                   >
                     <MessageCircle size={15} /> WhatsApp
                   </button>
                 </div>
-                <button onClick={prevStep} className="text-xs uppercase tracking-widest text-ink-faint flex items-center gap-2 mt-8">
+                <button onClick={prevStep} className="text-xs uppercase tracking-widest text-ink-mute flex items-center gap-2 mt-8">
                   <ArrowLeft size={14} /> Back
                 </button>
               </div>
@@ -339,7 +339,7 @@ ${formData.details || "None provided"}
               animate={{ opacity: 1, scale: 1 }}
               className="text-center space-y-8 py-12"
             >
-              <div className="w-20 h-20 bg-blue/10 text-blue rounded-full flex items-center justify-center mx-auto mb-12">
+              <div className="w-20 h-20 bg-blue/10 text-blue-ink rounded-full flex items-center justify-center mx-auto mb-12">
                 <Check size={40} />
               </div>
               <h2 className="text-4xl text-ink leading-tight">Thank you.</h2>
@@ -349,15 +349,15 @@ ${formData.details || "None provided"}
                   : "Your email client should now be open with your enquiry prepared. Press send there to deliver it."}
                 {" "}Eng. Kassem reads every message personally — typically within two working days.
               </p>
-              <p className="text-xs text-ink-faint">
+              <p className="text-xs text-ink-mute">
                 Nothing opened?{" "}
-                <button onClick={() => handleSubmit("email")} className="font-bold text-blue hover:text-blue-deep underline underline-offset-2">Send by email</button>
+                <button onClick={() => handleSubmit("email")} className="font-bold text-blue-ink hover:text-blue-deep underline underline-offset-2">Send by email</button>
                 {" "}or{" "}
-                <button onClick={() => handleSubmit("whatsapp")} className="font-bold text-blue hover:text-blue-deep underline underline-offset-2">send by WhatsApp</button>.
+                <button onClick={() => handleSubmit("whatsapp")} className="font-bold text-blue-ink hover:text-blue-deep underline underline-offset-2">send by WhatsApp</button>.
               </p>
               <Link 
                 to="/" 
-                className="inline-block mt-8 text-xs font-bold uppercase tracking-widest text-blue hover:text-blue-deep"
+                className="inline-block mt-8 text-xs font-bold uppercase tracking-widest text-blue-ink hover:text-blue-deep"
               >
                 Return Home
               </Link>

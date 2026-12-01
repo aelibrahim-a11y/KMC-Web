@@ -20,6 +20,8 @@ const Work = lazy(() => import("./pages/Work"));
 const Services = lazy(() => import("./pages/Services"));
 const Sectors = lazy(() => import("./pages/Sectors"));
 const Contact = lazy(() => import("./pages/Contact"));
+const Legal = lazy(() => import("./pages/Legal"));
+const Privacy = lazy(() => import("./pages/Privacy"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 // Minimalist, high-performance loader placeholder for lazy chunks
@@ -80,6 +82,8 @@ export default function App() {
                 <Route path="/services" element={<Services />} />
                 <Route path="/sectors" element={<Sectors />} />
                 <Route path="/contact" element={<Contact />} />
+                <Route path="/legal" element={<Legal />} />
+                <Route path="/privacy" element={<Privacy />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
               <FirstPageShown />

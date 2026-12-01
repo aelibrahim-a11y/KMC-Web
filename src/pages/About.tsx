@@ -60,7 +60,7 @@ export default function About() {
               </div>
 
               <p className="mb-8">
-                Over the past fifty-four years, Kassem Mansour Co. has evolved from a specialist's consultation into a Lebanese standard. We have seen systems change from simple bituminous pours to high-performance TPO membranes and crystalline injections. Throughout this evolution, our methodology has remained constant: rigorous investigation, architect-led specification, and certified supervision.
+                Over more than five decades, Kassem Mansour Co. has evolved from a specialist's consultation into a Lebanese standard. We have seen systems change from simple bituminous pours to high-performance TPO membranes and crystalline injections. Throughout this evolution, our methodology has remained constant: rigorous investigation, architect-led specification, and certified supervision.
               </p>
               
               <p className="mb-8">
@@ -69,7 +69,7 @@ export default function About() {
 
               <div className="mt-16">
                 <p className="font-display italic text-blue text-4xl">Kassem Mansour</p>
-                <p className="text-xs uppercase tracking-widest text-ink-faint mt-2">Eng. Kassem Mansour, Founder</p>
+                <p className="text-xs uppercase tracking-widest text-ink-mute mt-2">Eng. Kassem Mansour, Founder</p>
               </div>
             </div>
           </div>
@@ -85,7 +85,7 @@ export default function About() {
             {timelineEntries.map((entry, i) => (
               <div key={i} className="relative pl-12 md:pl-24 border-l border-blue-soft">
                 <div className="absolute top-0 left-0 -translate-x-1/2 w-4 h-4 rounded-full bg-blue border-4 border-paper-2" />
-                <span className="text-xs font-bold text-gold uppercase tracking-[0.3em] mb-4 block">
+                <span className="text-xs font-bold text-gold-ink uppercase tracking-[0.3em] mb-4 block">
                   {entry.year}
                 </span>
                 <h3 className="text-3xl md:text-4xl text-ink mb-6">{entry.title}</h3>
@@ -103,16 +103,16 @@ export default function About() {
             <span className="eyebrow mb-12">Credentials</span>
             <div className="space-y-8">
               <div>
-                <h4 className="text-xs font-bold uppercase tracking-widest text-ink-faint mb-4">Academic</h4>
+                <h3 className="text-xs font-bold uppercase tracking-widest text-ink-mute mb-4">Academic</h3>
                 <p className="font-display text-xl text-ink">B.Arch · Beirut Arab University (BAU)</p>
               </div>
               <div>
-                <h4 className="text-xs font-bold uppercase tracking-widest text-ink-faint mb-4">Professional</h4>
+                <h3 className="text-xs font-bold uppercase tracking-widest text-ink-mute mb-4">Professional</h3>
                 <p className="font-display text-xl text-ink">Member of the Order of Engineers and Architects · Beirut</p>
                 <p className="text-ink-soft text-sm mt-2">Registration No. 4271 · Since 1974</p>
               </div>
               <div>
-                <h4 className="text-xs font-bold uppercase tracking-widest text-ink-faint mb-4">Languages</h4>
+                <h3 className="text-xs font-bold uppercase tracking-widest text-ink-mute mb-4">Languages</h3>
                 <p className="font-display text-xl text-ink">Arabic, French, English</p>
               </div>
             </div>

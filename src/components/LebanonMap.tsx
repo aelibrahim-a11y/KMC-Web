@@ -118,13 +118,13 @@ export default function LebanonMap({ projects }: LebanonMapProps) {
         <div>
           <div className="flex items-center gap-2 mb-2">
             <span className="w-2 h-2 rounded-full bg-gold animate-pulse" />
-            <span className="text-[10px] font-mono font-bold text-gold uppercase tracking-widest">
+            <span className="text-[10px] font-mono font-bold text-gold-ink uppercase tracking-widest">
               Macro and Micro Geological Blueprint
             </span>
           </div>
-          <h3 className="font-display font-medium text-3xl md:text-4xl text-ink tracking-tight">
+          <h2 className="font-display font-medium text-3xl md:text-4xl text-ink tracking-tight">
             Mediterranean & Levant Distribution
-          </h3>
+          </h2>
           <p className="text-xs text-ink-soft mt-1 leading-relaxed max-w-2xl">
             Tracing Kassem Mansour Co.'s architectural waterproofing footprint across the Levant. Observe the structural interaction of subterranean mountain aquifer loads and coastal marine saline waterheads mapped across regional hubs.
           </p>
@@ -133,12 +133,12 @@ export default function LebanonMap({ projects }: LebanonMapProps) {
         {/* Total Ledger statistics */}
         <div className="flex items-center gap-6 self-start lg:self-center">
           <div className="bg-blue/5 border border-blue-soft/30 px-4 py-2 rounded-sm text-right">
-            <span className="text-[9px] font-mono text-ink-faint uppercase font-bold tracking-widest block">Inhabitants Protected</span>
-            <span className="font-mono text-sm font-bold text-blue tracking-wider mt-0.5">380,000+ Lebanese</span>
+            <span className="text-[9px] font-mono text-ink-mute uppercase font-bold tracking-widest block">Inhabitants Protected</span>
+            <span className="font-mono text-sm font-bold text-blue-ink tracking-wider mt-0.5">380,000+ Lebanese</span>
           </div>
           <div className="bg-gold/5 border border-gold-soft/30 px-4 py-2 rounded-sm text-right">
-            <span className="text-[9px] font-mono text-ink-faint uppercase font-bold tracking-widest block">Sealed Ledger Area</span>
-            <span className="font-mono text-sm font-bold text-gold tracking-wider mt-0.5">285,000+ m²</span>
+            <span className="text-[9px] font-mono text-ink-mute uppercase font-bold tracking-widest block">Sealed Ledger Area</span>
+            <span className="font-mono text-sm font-bold text-gold-ink tracking-wider mt-0.5">285,000+ m²</span>
           </div>
         </div>
       </div>
@@ -148,7 +148,7 @@ export default function LebanonMap({ projects }: LebanonMapProps) {
         
         {/* World / Mediterranean Basin Vector Outline Map Context */}
         <div className="lg:col-span-12 bg-stone-900 text-white rounded-sm border border-stone-800 p-6 relative overflow-hidden flex flex-col justify-between">
-          <div className="absolute top-3 right-4 font-mono text-[8px] text-stone-500 font-bold uppercase tracking-wider">
+          <div className="absolute top-3 right-4 font-mono text-[8px] text-stone-400 font-bold uppercase tracking-wider">
             Projection: Levant Basin WGS84
           </div>
           
@@ -171,10 +171,10 @@ export default function LebanonMap({ projects }: LebanonMapProps) {
 
               <svg viewBox="0 0 400 180" className="w-full h-full text-stone-600 pointer-events-none relative z-10">
                 {/* Visual coordinate labels */}
-                <text x="12" y="18" className="font-mono text-[7px] text-stone-500">35°N</text>
-                <text x="12" y="162" className="font-mono text-[7px] text-stone-500">30°N</text>
-                <text x="80" y="172" className="font-mono text-[7px] text-stone-500">30°E</text>
-                <text x="310" y="172" className="font-mono text-[7px] text-stone-500">36°E</text>
+                <text x="12" y="18" className="font-mono text-[7px] fill-stone-400">35°N</text>
+                <text x="12" y="162" className="font-mono text-[7px] fill-stone-400">30°N</text>
+                <text x="80" y="172" className="font-mono text-[7px] fill-stone-400">30°E</text>
+                <text x="310" y="172" className="font-mono text-[7px] fill-stone-400">36°E</text>
                 
                 {/* Greece / Aegean shorelines */}
                 <path 
@@ -199,7 +199,7 @@ export default function LebanonMap({ projects }: LebanonMapProps) {
                 />
 
                 {/* Mediterranean ocean typographic ledger */}
-                <text x="100" y="115" className="font-display italic text-[8px] tracking-[0.25em] fill-stone-500 uppercase">Mediterranean Basin</text>
+                <text x="100" y="115" className="font-display italic text-[8px] tracking-[0.25em] fill-stone-400 uppercase">Mediterranean Basin</text>
 
                 {/* Interactive coordinate lines locking in Lebanon */}
                 <line x1="297" y1="10" x2="297" y2="165" className="stroke-gold/30 stroke-[0.5]" strokeDasharray="2,2" />
@@ -218,8 +218,8 @@ export default function LebanonMap({ projects }: LebanonMapProps) {
                 <text x="312" y="81" className="font-mono text-[9px] font-bold fill-gold tracking-widest bg-stone-950/80">KMC TARGET LEBANON</text>
                 
                 {/* Direction indicators */}
-                <text x="295" y="160" className="font-mono text-[6px] fill-stone-500 text-center">35.86° E</text>
-                <text x="355" y="83" className="font-mono text-[6px] fill-stone-500">33.85° N</text>
+                <text x="295" y="160" className="font-mono text-[6px] fill-stone-400 text-center">35.86° E</text>
+                <text x="355" y="83" className="font-mono text-[6px] fill-stone-400">33.85° N</text>
 
                 {/* MAGNIFICATION LENS INLAY CENTERED ON LEBANON */}
                 <g transform="translate(345, 126)" className="pointer-events-none">
@@ -269,17 +269,17 @@ export default function LebanonMap({ projects }: LebanonMapProps) {
 
               {/* Focus Coordinate Compass Widget */}
               <div className="absolute bottom-2 left-2 flex items-center gap-1 bg-stone-900/80 border border-stone-800 px-2 py-0.5 rounded-sm font-mono text-[7px] text-stone-400">
-                <Compass className="w-3 h-3 text-gold animate-spin-slow" />
+                <Compass className="w-3 h-3 text-gold-ink animate-spin-slow" />
                 <span>HELLENIC-LEVANT AXIS</span>
               </div>
             </div>
 
             {/* Geographical explanation context */}
             <div className="md:col-span-7 space-y-3">
-              <h4 className="font-display font-medium text-lg text-gold flex items-center gap-2">
-                <Globe className="w-4 h-4 text-blue shrink-0" />
+              <h3 className="font-display font-medium text-lg text-gold flex items-center gap-2">
+                <Globe className="w-4 h-4 text-blue-ink shrink-0" />
                 Geologic Hydrodynamic Convergence
-              </h4>
+              </h3>
               <p className="text-xs text-stone-300 leading-relaxed">
                 Waterproofing in Lebanon requires managing complex karst limestone geological structures. Moving west to east, severe marine saline atmospheres saturate the coast, while the Mount Lebanon range acts as an alpine sponge. Heavy winter snow melts rapidly, creating temporary underground hydrostatic pressure heads that bypass traditional barriers. Our assemblies are uniquely designed to counter these twin stresses.
               </p>
@@ -320,7 +320,7 @@ export default function LebanonMap({ projects }: LebanonMapProps) {
             </svg>
           </div>
 
-          <div className="absolute bottom-4 left-4 z-10 font-mono text-[9px] text-ink-faint uppercase tracking-widest">
+          <div className="absolute bottom-4 left-4 z-10 font-mono text-[9px] text-ink-mute uppercase tracking-widest">
             <div className="flex items-center gap-1.5 mb-1">
               <span className="w-1.5 h-1.5 bg-blue rounded-full animate-ping" />
               Hover or click target circles safely
@@ -329,8 +329,8 @@ export default function LebanonMap({ projects }: LebanonMapProps) {
           </div>
 
           <div className="absolute top-4 right-4 z-10 text-right pointer-events-none">
-            <span className="font-mono text-[10px] text-zinc-400 uppercase tracking-widest block font-bold">Focus Sector</span>
-            <span className="font-mono text-[8px] text-zinc-400">Scale 1:250,000 WGS84</span>
+            <span className="font-mono text-[10px] text-ink-mute uppercase tracking-widest block font-bold">Focus Sector</span>
+            <span className="font-mono text-[8px] text-ink-mute">Scale 1:250,000 WGS84</span>
           </div>
 
           {/* Master Vector map outline of Lebanon - custom scaled on mobile/tablet to avoid overflow */}
@@ -469,7 +469,7 @@ export default function LebanonMap({ projects }: LebanonMapProps) {
                       }`}
                     >
                       {region.name.split(" ")[0]} 
-                      <tspan className="font-mono font-bold text-blue ml-1">
+                      <tspan className="font-mono font-bold text-blue-ink ml-1">
                         ({region.projectCount})
                       </tspan>
                     </text>
@@ -531,17 +531,17 @@ export default function LebanonMap({ projects }: LebanonMapProps) {
             {/* Header statistics block */}
             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-blue-mist pb-5">
               <div>
-                <span className="text-[10px] font-mono text-gold-soft uppercase tracking-widest font-bold">
+                <span className="text-[10px] font-mono text-gold-ink uppercase tracking-widest font-bold">
                   Active Region Project Ledger
                 </span>
-                <h4 className="font-display font-medium text-2xl text-ink tracking-tight mt-1">
+                <h3 className="font-display font-medium text-2xl text-ink tracking-tight mt-1">
                   {activeRegion.name}
-                </h4>
+                </h3>
               </div>
               
               <div className="flex items-center gap-1.5 self-start shrink-0">
                 <span className="w-1.5 h-1.5 rounded-full bg-blue animate-pulse" />
-                <span className="font-mono text-[10px] font-bold text-blue uppercase tracking-widest bg-blue/5 border border-blue-soft/20 px-2 py-1 rounded-sm">
+                <span className="font-mono text-[10px] font-bold text-blue-ink uppercase tracking-widest bg-blue/5 border border-blue-soft/20 px-2 py-1 rounded-sm">
                   Active Hub Query
                 </span>
               </div>
@@ -553,8 +553,8 @@ export default function LebanonMap({ projects }: LebanonMapProps) {
                 {activeRegion.description}
               </p>
               <div className="pt-2 border-t border-blue-mist flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-gold" />
-                <span className="font-mono text-[9px] text-gold font-bold uppercase tracking-wider">
+                <ShieldCheck className="w-4 h-4 text-gold-ink" />
+                <span className="font-mono text-[9px] text-gold-ink font-bold uppercase tracking-wider">
                   System Detail: {activeRegion.regionalHighlight}
                 </span>
               </div>
@@ -563,7 +563,7 @@ export default function LebanonMap({ projects }: LebanonMapProps) {
             {/* Key Performance Indicators for the region */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="border border-blue-soft/20 p-3 sm:p-4 rounded-sm bg-paper hover:bg-blue-mist/10 transition-colors">
-                <span className="text-[9px] font-mono text-ink-faint uppercase font-bold tracking-widest block mb-1">
+                <span className="text-[9px] font-mono text-ink-mute uppercase font-bold tracking-widest block mb-1">
                   Sealed Portfolio Projects
                 </span>
                 <span className="font-mono text-xl sm:text-2xl font-bold text-ink">
@@ -572,7 +572,7 @@ export default function LebanonMap({ projects }: LebanonMapProps) {
               </div>
 
               <div className="border border-blue-soft/20 p-3 sm:p-4 rounded-sm bg-paper hover:bg-blue-mist/10 transition-colors">
-                <span className="text-[9px] font-mono text-ink-faint uppercase font-bold tracking-widest block mb-1">
+                <span className="text-[9px] font-mono text-ink-mute uppercase font-bold tracking-widest block mb-1">
                   Total Insulated Area
                 </span>
                 <span className="font-mono text-xl sm:text-2xl font-bold text-blue">
@@ -583,14 +583,14 @@ export default function LebanonMap({ projects }: LebanonMapProps) {
 
             {/* Dynamic exemplar projects logged list */}
             <div>
-              <p className="text-[10px] uppercase font-mono tracking-widest text-ink-faint font-bold mb-3 flex items-center gap-1.5">
-                <SquareStack className="w-3.5 h-3.5 text-blue" />
+              <p className="text-[10px] uppercase font-mono tracking-widest text-ink-mute font-bold mb-3 flex items-center gap-1.5">
+                <SquareStack className="w-3.5 h-3.5 text-blue-ink" />
                 Exemplar Technical Specs mapped For {activeRegion.name.split(" ")[0]}
               </p>
 
               {activeRegion.projectCount === 0 ? (
                 <div className="text-center py-8 border border-dashed border-blue-soft/20 rounded-sm">
-                  <span className="text-xs text-ink-faint font-mono">No matching records correspond to your active query filter.</span>
+                  <span className="text-xs text-ink-mute font-mono">No matching records correspond to your active query filter.</span>
                 </div>
               ) : (
                 <div className="space-y-3">
@@ -599,24 +599,24 @@ export default function LebanonMap({ projects }: LebanonMapProps) {
                       key={p.name + idx}
                       className="group/item flex items-start gap-4 p-3 bg-paper hover:bg-blue-mist/20 border border-blue-soft/10 hover:border-blue-soft/30 rounded-sm transition-all duration-200"
                     >
-                      <span className="font-mono text-[10px] font-bold text-ink-faint w-4 pt-0.5">
+                      <span className="font-mono text-[10px] font-bold text-ink-mute w-4 pt-0.5">
                         {(idx + 1).toString().padStart(2, '0')}
                       </span>
                       
                       <div className="flex-1 space-y-1">
                         <div className="flex items-baseline justify-between gap-2">
-                          <h5 className="font-sans text-xs font-semibold text-ink group-hover/item:text-blue-deep leading-tight">
+                          <h4 className="font-sans text-xs font-semibold text-ink group-hover/item:text-blue-deep leading-tight">
                             {p.name}
-                          </h5>
-                          <span className="font-mono text-[9px] text-blue font-semibold shrink-0">
+                          </h4>
+                          <span className="font-mono text-[9px] text-blue-ink font-semibold shrink-0">
                             {p.year}
                           </span>
                         </div>
                         
                         <div className="flex flex-col sm:flex-row sm:items-center gap-x-3 gap-y-1 text-[10px] text-ink-soft leading-tight">
                           <span>{p.location}</span>
-                          <span className="hidden sm:inline text-zinc-400">·</span>
-                          <span className="italic font-sans text-ink-faint">{p.system}</span>
+                          <span className="hidden sm:inline text-ink-mute">·</span>
+                          <span className="italic font-sans text-ink-mute">{p.system}</span>
                         </div>
                       </div>
                     </div>
@@ -629,13 +629,13 @@ export default function LebanonMap({ projects }: LebanonMapProps) {
 
           {/* Bottom Call Action */}
           <div className="mt-8 pt-6 border-t border-blue-mist flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <span className="text-[9px] font-mono text-ink-faint uppercase font-bold tracking-widest leading-relaxed">
+            <span className="text-[9px] font-mono text-ink-mute uppercase font-bold tracking-widest leading-relaxed">
               * Kassem Mansour Co. manages full project specifications from {projects[projects.length - 1]?.year || 1972} to {projects[0]?.year || 2026}
             </span>
             
             <a 
               href="#project-ledger-list" 
-              className="text-[10px] font-mono font-bold uppercase tracking-widest text-blue hover:text-blue-deep flex items-center gap-1.5 transition-all self-end"
+              className="text-[10px] font-mono font-bold uppercase tracking-widest text-blue-ink hover:text-blue-deep flex items-center gap-1.5 transition-all self-end"
             >
               Examine Complete Ledger list <ArrowRight className="w-3.5 h-3.5" />
             </a>
