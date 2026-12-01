@@ -90,4 +90,26 @@ html.first-paint main > * {
   .container-custom {
     @apply max-w-7xl mx-auto px-6 md:px-12;
   }
+
+  /* Home hero: ink laid over the photograph. Wherever text sits the ink is
+     dense enough to keep it above 4.5:1 even where the photograph is at its
+     brightest (measured, not assumed). Up to tablet width the text can span the
+     whole frame, so the ink is even from side to side; on wider screens it
+     thins out to the right and lets the photograph show. */
+  .hero-overlay {
+    background:
+      linear-gradient(to top, rgb(31 42 51 / 0.94) 0%, rgb(31 42 51 / 0.6) 36%, rgb(31 42 51 / 0) 66%),
+      linear-gradient(to bottom, rgb(31 42 51 / 0.86) 0%, rgb(31 42 51 / 0.5) 30%, rgb(31 42 51 / 0) 52%),
+      rgb(31 42 51 / 0.78);
+  }
+
+  @media (min-width: 1024px) {
+    .hero-overlay {
+      background:
+        linear-gradient(to top, rgb(31 42 51 / 0.94) 0%, rgb(31 42 51 / 0.72) 18%, rgb(31 42 51 / 0.26) 40%, rgb(31 42 51 / 0) 60%),
+        /* the band behind the header links, sized in px because the header is */
+        linear-gradient(to bottom, rgb(31 42 51 / 0.92) 0, rgb(31 42 51 / 0.86) 130px, rgb(31 42 51 / 0) 300px),
+        linear-gradient(to right, rgb(31 42 51 / 0.92) 0%, rgb(31 42 51 / 0.88) 50%, rgb(31 42 51 / 0.36) 82%, rgb(31 42 51 / 0.16) 100%);
+    }
+  }
 }
