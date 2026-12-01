@@ -43,13 +43,13 @@ export default function WhatsAppButton() {
         whileInView={{ opacity: 1, x: 0 }}
         className="hidden md:flex mb-3 me-2 px-4 py-2 bg-white rounded-lg shadow-xl border border-blue-mist opacity-0 group-hover:opacity-100 transition-opacity duration-300"
       >
-        <span className="text-sm font-bold text-blue-ink tracking-tight">{isArabic ? "احكينا عالواتساب" : "Chat on WhatsApp"}</span>
+        <span className="text-sm font-bold text-blue-ink tracking-tight">{isArabic ? "تواصل عبر واتساب" : "Chat on WhatsApp"}</span>
       </motion.div>
       <motion.a
         href={WHATSAPP_CHAT_URL}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={isArabic ? "احكي KMC عالواتساب" : "Chat with KMC on WhatsApp"}
+        aria-label={isArabic ? "راسل KMC عبر واتساب" : "Chat with KMC on WhatsApp"}
         className="w-14 h-14 bg-blue-deep rounded-full flex items-center justify-center text-white shadow-2xl hover:scale-110 transition-transform active:scale-95"
         animate={{
           y: [0, -6, 0],

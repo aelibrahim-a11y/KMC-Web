@@ -18,16 +18,16 @@ export default function Footer() {
                 <img src="/logo-header.webp" alt="قاسم منصور KMC" width={640} height={237} loading="lazy" decoding="async" className="h-20 w-auto" />
               </Link>
               <p className="text-ink-soft text-sm leading-relaxed max-w-xs">
-                استشارات وتنفيذ عزل مائي بإشراف مهندس معماري، ببيروت ولبنان من سنة 1971.
+                استشارات وتنفيذ في العزل المائي بإشراف مهندس معماري، في بيروت وسائر لبنان منذ عام 1971.
               </p>
             </div>
 
             <div className="flex flex-col gap-4">
               <h2 className={labelCls}>خدماتنا</h2>
               <Link to="/ar/roof-waterproofing" className={linkCls}>عزل الأسطح</Link>
-              <Link to="/ar/damp-treatment" className={linkCls}>معالجة النش</Link>
+              <Link to="/ar/damp-treatment" className={linkCls}>معالجة النشّ</Link>
               <Link to="/ar/leak-detection" className={linkCls}>كشف تسرّب المياه</Link>
-              <Link to="/work" lang="en" className={linkCls}>سجل المشاريع (بالإنكليزية)</Link>
+              <Link to="/work" lang="en" className={linkCls}>سجلّ المشاريع (بالإنكليزية)</Link>
             </div>
 
             <div className="flex flex-col gap-4">
@@ -37,9 +37,9 @@ export default function Footer() {
             </div>
 
             <div className="flex flex-col gap-4">
-              <h2 className={labelCls}>تواصل</h2>
+              <h2 className={labelCls}>تواصل معنا</h2>
               <a href="mailto:contact@kmc-lb.com" className={linkCls}><span className="ltr">contact@kmc-lb.com</span></a>
-              <Link to="/ar/contact" className={linkCls}>اطلب كشف</Link>
+              <Link to="/ar/contact" className={linkCls}>اطلب كشفاً</Link>
               <Link to="/" lang="en" hrefLang="en" className={linkCls}>English</Link>
             </div>
           </div>

@@ -9,7 +9,7 @@ import { SITE } from "@/src/seo/site";
  * Arabic contact page. Like the English forms, nothing is sent from the site:
  * the message opens ready-written in the visitor's WhatsApp or email app.
  */
-const PROBLEMS = ["نش بالسطح أو التراس", "نش أو رطوبة بالحيطان", "تسرّب مي ما معروف مصدرو", "طابق سفلي أو موقف سيارات", "مشروع جديد أو مواصفات", "شي تاني"];
+const PROBLEMS = ["نشّ في السطح أو التراس", "نشّ أو رطوبة في الجدران", "تسرّب مياه مجهول المصدر", "طابق سفلي أو موقف سيارات", "مشروع جديد أو مواصفات", "مسألة أخرى"];
 
 const field = "w-full rounded-sm border border-blue-soft bg-white px-4 py-3 text-ink focus:border-blue-ink focus:outline-none focus:ring-2 focus:ring-blue-soft";
 const label = "mb-2 block text-sm font-semibold text-ink-2";
@@ -25,7 +25,7 @@ export default function ArContact() {
   const send = (channel: SendChannel) => (e?: FormEvent) => {
     e?.preventDefault();
     if (!name.trim()) {
-      setError("اكتب اسمك لنعرف مين عم نحكي.");
+      setError("يرجى كتابة اسمك لنتمكّن من التواصل معك.");
       return;
     }
     setError("");
@@ -33,7 +33,7 @@ export default function ArContact() {
     if (area.trim()) lines.push(`المنطقة: ${area.trim()}`);
     lines.push(`نوع المشكلة: ${problem}`);
     if (details.trim()) lines.push(`التفاصيل: ${details.trim()}`);
-    lines.push("", "(من صفحة التواصل على موقع KMC)");
+    lines.push("", "(مُرسَلة من صفحة التواصل على موقع KMC)");
     const body = lines.join("\n");
     sendEnquiry(channel, { subject: `طلب كشف: ${problem}`, body });
     setSent(channel);
@@ -46,20 +46,20 @@ export default function ArContact() {
           <div className="lg:col-span-5">
             <h1 className="text-5xl xl:text-6xl text-ink font-bold">
               <span className="eyebrow mb-8 font-body leading-normal">تواصل معنا · بيروت</span>
-              خبّرنا شو عم يصير،
+              أخبرنا بما تلاحظه،
               <br />
-              <span className="italic-accent font-medium">ومنرجع منحكيك.</span>
+              <span className="italic-accent font-medium">وسنتواصل معك.</span>
             </h1>
             <p className="mt-8 text-lg leading-relaxed text-ink-soft">
-              اكتبلنا شو عم تشوف ووين، ومنرتّب كشف. الرسالة بتفتح جاهزة عالواتساب أو بالإيميل عندك، وإنت بتبعتها.
+              صِف لنا ما تلاحظه وأين، ونرتّب موعداً للكشف. تُفتح رسالتك جاهزةً في واتساب أو في بريدك الإلكتروني، ويبقى إرسالها بيدك.
             </p>
             <ul className="mt-10 space-y-4 border-t border-blue-mist pt-8 text-ink-2">
               <li>
-                <span className="block text-sm text-ink-mute">واتساب أو اتصال</span>
+                <span className="block text-sm text-ink-mute">واتساب أو اتصال هاتفي</span>
                 <a href={`tel:${SITE.phone}`} className="text-xl font-semibold hover:text-blue-ink"><span className="ltr">{SITE.phoneDisplay}</span></a>
               </li>
               <li>
-                <span className="block text-sm text-ink-mute">إيميل</span>
+                <span className="block text-sm text-ink-mute">البريد الإلكتروني</span>
                 <a href={`mailto:${SITE.email}`} className="text-xl font-semibold hover:text-blue-ink"><span className="ltr">{SITE.email}</span></a>
               </li>
               <li>
@@ -83,7 +83,7 @@ export default function ArContact() {
                 </div>
               </div>
               <fieldset className="mt-6">
-                <legend className={label}>شو نوع المشكلة؟</legend>
+                <legend className={label}>ما نوع المشكلة؟</legend>
                 <div className="flex flex-wrap gap-3">
                   {PROBLEMS.map((p) => (
                     <label key={p} className={`cursor-pointer rounded-sm border px-4 py-2 text-sm transition-colors ${problem === p ? "border-blue-deep bg-blue-deep text-white" : "border-blue-soft bg-white text-ink-soft hover:border-blue-ink"}`}>
@@ -94,22 +94,22 @@ export default function ArContact() {
                 </div>
               </fieldset>
               <div className="mt-6">
-                <label htmlFor="ar-details" className={label}>شو عم تشوف؟ (اختياري)</label>
-                <textarea id="ar-details" rows={5} className={field} value={details} onChange={(e) => setDetails(e.target.value)} placeholder="مثلاً: بقعة بسقف غرفة النوم بتكبر مع الشتي، الطابق الأخير، البناية عمرها 30 سنة." />
+                <label htmlFor="ar-details" className={label}>ما الذي تلاحظه؟ (اختياري)</label>
+                <textarea id="ar-details" rows={5} className={field} value={details} onChange={(e) => setDetails(e.target.value)} placeholder="مثلاً: بقعة في سقف غرفة النوم تتّسع مع المطر، في الطابق الأخير من مبنى عمره 30 عاماً." />
               </div>
               {error && <p id="ar-error" role="alert" className="mt-4 font-semibold text-red-800">{error}</p>}
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <button type="submit" className="rounded-sm bg-blue-deep px-8 py-4 font-semibold text-white transition-colors hover:bg-ink">ابعت عالواتساب</button>
-                <button type="button" onClick={send("email")} className="rounded-sm border border-blue-soft bg-white px-8 py-4 font-semibold text-ink transition-colors hover:border-blue-ink hover:text-blue-ink">ابعت بالإيميل</button>
+                <button type="submit" className="rounded-sm bg-blue-deep px-8 py-4 font-semibold text-white transition-colors hover:bg-ink">إرسال عبر واتساب</button>
+                <button type="button" onClick={send("email")} className="rounded-sm border border-blue-soft bg-white px-8 py-4 font-semibold text-ink transition-colors hover:border-blue-ink hover:text-blue-ink">إرسال بالبريد الإلكتروني</button>
               </div>
               {sent && (
                 <p role="status" className="mt-6 text-ink-soft">
-                  {sent === "whatsapp" ? "فتحنالك الرسالة عالواتساب. ابعتها من هونيك ومنرجع منحكيك." : "فتحنالك الرسالة بالإيميل. ابعتها من هونيك ومنرجع منحكيك."}{" "}
-                  ما فتح شي؟ احكينا مباشرة على <span className="ltr">{SITE.phoneDisplay}</span>.
+                  {sent === "whatsapp" ? "فُتحت رسالتك في واتساب. أرسلها من هناك، وسنتواصل معك." : "فُتحت رسالتك في بريدك الإلكتروني. أرسلها من هناك، وسنتواصل معك."}{" "}
+                  لم يُفتح شيء؟ اتّصل بنا مباشرةً على <span className="ltr">{SITE.phoneDisplay}</span>.
                 </p>
               )}
               <p className="mt-8 text-sm text-ink-mute">
-                الموقع ما بيحتفظ بشي من اللي بتكتبو. <Link to="/privacy" lang="en" className="underline underline-offset-4 hover:text-blue-ink">Privacy</Link>
+                لا يحتفظ الموقع بأيّ من البيانات التي تكتبها. <Link to="/privacy" lang="en" className="underline underline-offset-4 hover:text-blue-ink">Privacy</Link>
               </p>
             </form>
           </div>
