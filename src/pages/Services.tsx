@@ -1,4 +1,6 @@
 import { motion } from "motion/react";
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import { enterFrom } from "@/src/lib/firstLoad";
 import { cn } from "@/src/lib/utils";
 import BlueprintDiagram from "@/src/components/BlueprintDiagram";
@@ -99,6 +101,32 @@ export default function Services() {
               </motion.div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* By problem: one page per search intent */}
+      <section aria-labelledby="by-problem" className="pb-24 bg-paper">
+        <div className="container-custom">
+          <span className="eyebrow mb-6">Start with the problem</span>
+          <h2 id="by-problem" className="text-4xl md:text-5xl text-ink font-bold mb-10">What are you dealing with?</h2>
+          <ul className="grid grid-cols-1 gap-px overflow-hidden rounded-sm border border-blue-mist bg-blue-mist md:grid-cols-3">
+            {[
+              { to: "/roof-waterproofing", title: "A leaking or ageing roof", text: "Roof and terrace waterproofing, from inspection to a flood test before handover." },
+              { to: "/basement-waterproofing", title: "Water below ground", text: "Basements, parking levels and retaining walls, designed to BS 8102." },
+              { to: "/leak-detection", title: "A leak you can't trace", text: "Find the source before anything is broken: roof, facade, pipes, ground or condensation." },
+            ].map((p) => (
+              <li key={p.to} className="bg-paper">
+                <Link to={p.to} className="group flex h-full flex-col p-8 transition-colors hover:bg-paper-2">
+                  <h3 className="text-2xl text-ink font-bold group-hover:text-blue-ink">{p.title}</h3>
+                  <p className="mt-3 flex-1 text-ink-soft leading-relaxed">{p.text}</p>
+                  <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-blue-ink">
+                    Read more
+                    <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

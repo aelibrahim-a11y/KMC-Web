@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { BUNDLED_PROJECTS } from "@/src/data/projects";
+import { placeName } from "@/src/content/ledger";
+import type { PageLang } from "@/src/seo/routes";
 
 /**
  * Four landmark projects from the ledger, shown right after the Home hero.
@@ -14,29 +16,54 @@ import { BUNDLED_PROJECTS } from "@/src/data/projects";
 const LANDMARKS = [
   {
     match: /^AUBMC$/i,
-    name: "AUBMC",
-    label: "American University of Beirut Medical Center",
-    summary: "Roof waterproofing at the medical center on Bliss Street, Beirut.",
+    to: "/projects/aubmc",
+    en: { name: "AUBMC", label: "American University of Beirut Medical Center", summary: "Roof waterproofing at the medical center on Bliss Street, Beirut." },
+    ar: { name: "AUBMC", label: "المركز الطبي في الجامعة الأميركية في بيروت", summary: "عزل سطح المركز الطبي بشارع بلس، بيروت." },
   },
   {
     match: /^Palais De Justice$/i,
-    name: "Palais de Justice",
-    label: "Ministry of Public Works",
-    summary: "Roof waterproofing at the courthouses of Beirut, Tripoli and Zahleh.",
+    to: "/projects/palais-de-justice",
+    en: { name: "Palais de Justice", label: "Ministry of Public Works", summary: "Roof waterproofing at the courthouses of Beirut, Tripoli and Zahleh." },
+    ar: { name: "قصر العدل", label: "وزارة الأشغال العامة", summary: "عزل أسطح قصور العدل ببيروت وطرابلس وزحلة." },
   },
   {
     match: /^(New )?Starco BLG$/i,
-    name: "Starco",
-    label: "Commercial, Beirut",
-    summary: "Roofs and joints of the Starco building, then of New Starco.",
+    to: "/projects/starco",
+    en: { name: "Starco", label: "Commercial, Beirut", summary: "Roofs and joints of the Starco building, then of New Starco." },
+    ar: { name: "ستاركو", label: "مبنى تجاري، بيروت", summary: "عزل أسطح ووصلات مبنى ستاركو، وبعدها ستاركو الجديد." },
   },
   {
     match: /^Regie Lebanon$/i,
-    name: "Régie Liban",
-    label: "Government",
-    summary: "Roof waterproofing in Batroun, then at the Tripoli, Ghazieh and Hadath sites.",
+    to: "/projects/regie-liban",
+    en: { name: "Régie Liban", label: "Government", summary: "Roof waterproofing in Batroun, then at the Tripoli, Ghazieh and Hadath sites." },
+    ar: { name: "الريجي", label: "مؤسسة رسمية", summary: "عزل السطح بالبترون، وبعدها بمواقع طرابلس والغازية والحدث." },
   },
 ];
+
+const UI = {
+  en: {
+    eyebrow: "From the project ledger",
+    heading: "Landmark work",
+    all: (n: number) => `See all ${n} projects`,
+    years: "Years",
+    year: "Year",
+    area: "Area",
+    place: "Location",
+    more: "Case study",
+    m2: "m²",
+  },
+  ar: {
+    eyebrow: "من سجلّ المشاريع",
+    heading: "مشاريع بارزة",
+    all: (n: number) => `كل المشاريع (${n}) · بالإنكليزية`,
+    years: "السنوات",
+    year: "السنة",
+    area: "المساحة",
+    place: "المكان",
+    more: "التفاصيل (بالإنكليزية)",
+    m2: "م²",
+  },
+} as const;
 
 const unique = <T,>(xs: T[]) => [...new Set(xs)];
 
@@ -48,47 +75,52 @@ function factsFor(match: RegExp) {
   return { years, area, places };
 }
 
-export default function LandmarkWork() {
+export default function LandmarkWork({ lang = "en" }: { lang?: PageLang }) {
   const total = BUNDLED_PROJECTS.length;
+  const t = UI[lang];
   return (
     <section aria-labelledby="landmark-work" className="bg-paper border-b border-blue-mist py-20 md:py-24">
       <div className="container-custom">
         <div className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <span className="eyebrow mb-5">From the project ledger</span>
-            <h2 id="landmark-work" className="text-4xl md:text-5xl text-ink font-bold">Landmark work</h2>
+            <span className="eyebrow mb-5">{t.eyebrow}</span>
+            <h2 id="landmark-work" className="text-4xl md:text-5xl text-ink font-bold">{t.heading}</h2>
           </div>
           <Link
             to="/work"
             className="group inline-flex items-center gap-3 self-start border-b border-blue-ink/40 pb-1 text-[11px] font-bold uppercase tracking-[0.28em] text-blue-ink transition-colors hover:border-blue-ink md:self-auto"
           >
-            See all {total} projects
-            <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+            {t.all(total)}
+            <ArrowRight size={16} className="transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
           </Link>
         </div>
 
         <ul className="grid grid-cols-1 gap-px overflow-hidden rounded-sm border border-blue-mist bg-blue-mist sm:grid-cols-2 lg:grid-cols-4">
           {LANDMARKS.map((l) => {
             const { years, area, places } = factsFor(l.match);
+            const copy = l[lang];
             return (
-              <li key={l.name} className="flex flex-col bg-paper p-7 md:p-8">
-                <p className="text-[10px] font-bold uppercase tracking-widest text-ink-mute lg:min-h-[30px]">{l.label}</p>
-                <h3 className="mt-3 text-2xl md:text-[1.7rem] leading-tight text-ink font-bold">{l.name}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-ink-soft">{l.summary}</p>
+              <li key={l.to} className="flex flex-col bg-paper p-7 md:p-8">
+                <p className={lang === "ar" ? "text-xs font-semibold text-ink-mute lg:min-h-[40px]" : "text-[10px] font-bold uppercase tracking-widest text-ink-mute lg:min-h-[30px]"}>{copy.label}</p>
+                <h3 className="mt-3 text-2xl md:text-[1.7rem] leading-tight text-ink font-bold">
+                  <Link to={l.to} className="hover:text-blue-ink">{copy.name}</Link>
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-ink-soft">{copy.summary}</p>
+                <Link to={l.to} className="mt-3 mb-6 text-xs font-semibold text-blue-ink underline underline-offset-4">{t.more}</Link>
                 <dl className="mt-auto grid grid-cols-2 gap-4 border-t border-blue-mist pt-5 text-sm">
                   <div>
-                    <dt className="text-[10px] font-bold uppercase tracking-widest text-ink-mute">{years.length > 1 ? "Years" : "Year"}</dt>
-                    <dd className="mt-1 font-display text-lg font-bold text-ink">{years.join(" · ")}</dd>
+                    <dt className="text-[10px] font-bold uppercase tracking-widest text-ink-mute">{years.length > 1 ? t.years : t.year}</dt>
+                    <dd className="mt-1 font-display text-lg font-bold text-ink"><span className="ltr">{years.join(" · ")}</span></dd>
                   </div>
                   {area > 0 && (
                     <div>
-                      <dt className="text-[10px] font-bold uppercase tracking-widest text-ink-mute">Area</dt>
-                      <dd className="mt-1 font-display text-lg font-bold text-ink">{area.toLocaleString("en-US")} m²</dd>
+                      <dt className="text-[10px] font-bold uppercase tracking-widest text-ink-mute">{t.area}</dt>
+                      <dd className="mt-1 font-display text-lg font-bold text-ink"><span className="ltr">{area.toLocaleString("en-US")} {t.m2}</span></dd>
                     </div>
                   )}
                   <div className="col-span-2">
-                    <dt className="sr-only">Location</dt>
-                    <dd className="text-xs text-ink-soft">{places.join(" · ")}</dd>
+                    <dt className="sr-only">{t.place}</dt>
+                    <dd className="text-xs text-ink-soft">{places.map((pl) => placeName(pl, lang)).join(" · ")}</dd>
                   </div>
                 </dl>
               </li>

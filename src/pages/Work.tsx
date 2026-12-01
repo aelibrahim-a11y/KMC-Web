@@ -1,4 +1,6 @@
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
+import { CASE_STUDIES } from "@/src/content/caseStudies";
 import { motion, AnimatePresence } from "motion/react";
 import { enterFrom } from "@/src/lib/firstLoad";
 import { Search, ChevronDown, ChevronUp, FileSpreadsheet, ShieldCheck, MapPin, HardHat, Calendar, SquareStack, Layers } from "lucide-react";
@@ -106,6 +108,23 @@ export default function Work() {
             We maintain structured design files and inspection records for our entire portfolio, operating without the distraction of 
             generic photography to present pure waterproofing credentials.
           </p>
+        </div>
+      </section>
+
+      {/* Case studies: the ledger entries with a page of their own */}
+      <section aria-labelledby="case-studies" className="py-12 bg-paper border-b border-blue-mist">
+        <div className="container-custom">
+          <h2 id="case-studies" className="text-[11px] uppercase tracking-[0.4em] font-bold text-blue-ink mb-6">Case studies</h2>
+          <ul className="grid grid-cols-1 gap-px overflow-hidden rounded-sm border border-blue-mist bg-blue-mist sm:grid-cols-2 lg:grid-cols-4">
+            {Object.values(CASE_STUDIES).map((c) => (
+              <li key={c.path} className="bg-paper">
+                <Link to={c.path} className="group block h-full p-6 transition-colors hover:bg-paper-2">
+                  <span className="block font-display text-2xl font-bold text-ink group-hover:text-blue-ink">{c.name}</span>
+                  <span className="mt-2 block text-sm leading-relaxed text-ink-soft">{c.subtitle}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

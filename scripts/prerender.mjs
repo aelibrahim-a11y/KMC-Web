@@ -19,7 +19,7 @@ const ssrDir = path.join(root, 'dist-ssr');
 const HEAD_BLOCK = /<!--seo:start-->[\s\S]*?<!--seo:end-->/;
 const ROOT_DIV = '<div id="root"></div>';
 
-const {render, ROUTES, NOT_FOUND, getSeo, renderHeadTags, absoluteUrl, heroPreloadTags} = await import(
+const {render, ROUTES, NOT_FOUND, getSeo, renderHeadTags, absoluteUrl, heroPreloadTags, publicPath, langOf} = await import(
   pathToFileURL(path.join(ssrDir, 'entry-server.js')).href
 );
 
@@ -27,7 +27,7 @@ const template = await fs.readFile(path.join(distDir, 'index.html'), 'utf8');
 if (!HEAD_BLOCK.test(template)) throw new Error('index.html is missing the <!--seo:start--> block');
 if (!template.includes(ROOT_DIV)) throw new Error('index.html is missing the empty #root element');
 
-const fileFor = (routePath) => (routePath === '/' ? 'index.html' : `${routePath.slice(1)}.html`);
+const fileFor = (route) => route.file ?? (route.path === '/' ? 'index.html' : `${route.path.slice(1)}.html`);
 
 // Each page is a lazy-loaded chunk. Preloading it from the HTML lets the browser
 // fetch it in parallel with the main bundle instead of after it.
@@ -38,6 +38,18 @@ const PAGE_SOURCES = {
   '/services': 'src/pages/Services.tsx',
   '/sectors': 'src/pages/Sectors.tsx',
   '/contact': 'src/pages/Contact.tsx',
+  '/roof-waterproofing': 'src/pages/ServicePage.tsx',
+  '/basement-waterproofing': 'src/pages/ServicePage.tsx',
+  '/leak-detection': 'src/pages/ServicePage.tsx',
+  '/projects/aubmc': 'src/pages/CaseStudy.tsx',
+  '/projects/palais-de-justice': 'src/pages/CaseStudy.tsx',
+  '/projects/starco': 'src/pages/CaseStudy.tsx',
+  '/projects/regie-liban': 'src/pages/CaseStudy.tsx',
+  '/ar': 'src/pages/ArHome.tsx',
+  '/ar/roof-waterproofing': 'src/pages/ServicePage.tsx',
+  '/ar/damp-treatment': 'src/pages/ServicePage.tsx',
+  '/ar/leak-detection': 'src/pages/ServicePage.tsx',
+  '/ar/contact': 'src/pages/ArContact.tsx',
   '/legal': 'src/pages/Legal.tsx',
   '/privacy': 'src/pages/Privacy.tsx',
   '/404': 'src/pages/NotFound.tsx',
@@ -58,6 +70,13 @@ function preloadTags(routePath) {
   return [...files].map((file) => `<link rel="modulepreload" crossorigin href="/${file}" />`);
 }
 
+const HTML_OPEN = '<html lang="en" class="first-paint">';
+if (!template.includes(HTML_OPEN)) throw new Error(`index.html must open with ${HTML_OPEN}`);
+// Arabic body and heading faces; Latin text on those pages keeps the brand fonts.
+const ARABIC_FONT_PRELOADS = ['/fonts/plex-arabic-400.woff2', '/fonts/naskh-arabic-variable.woff2'].map(
+  (href) => `<link rel="preload" as="font" type="font/woff2" href="${href}" crossorigin />`,
+);
+
 const pages = [...ROUTES, NOT_FOUND];
 for (const route of pages) {
   const appHtml = await render(route.path);
@@ -73,18 +92,23 @@ for (const route of pages) {
     if (appHtml.includes(marker)) throw new Error(`${route.path}: prerendered HTML contains ${what}`);
   }
 
+  const isArabic = langOf(route) === 'ar';
   const html = template
+    // Arabic pages are right-to-left from the first byte, not after JavaScript runs.
+    .replace(HTML_OPEN, isArabic ? '<html lang="ar" dir="rtl" class="first-paint">' : HTML_OPEN)
     .replace(HEAD_BLOCK, () =>
       [
         renderHeadTags(getSeo(route.path)),
-        // Home opens on a full-width photograph: fetch it straight away.
-        ...(route.path === '/' ? heroPreloadTags() : []),
+        // Pages that open on the full-width photograph: fetch it straight away.
+        ...(route.path === '/' || route.path === '/ar' ? heroPreloadTags() : []),
+        ...(isArabic ? ARABIC_FONT_PRELOADS : []),
         ...preloadTags(route.path),
       ].join('\n    '),
     )
     .replace(ROOT_DIV, () => `<div id="root">${appHtml}</div>`);
 
-  const file = fileFor(route.path);
+  const file = fileFor(route);
+  await fs.mkdir(path.dirname(path.join(distDir, file)), {recursive: true});
   await fs.writeFile(path.join(distDir, file), html);
   console.log(`  prerendered ${route.path.padEnd(10)} -> dist/${file}  (${(html.length / 1024).toFixed(1)} kB)`);
 }
@@ -95,7 +119,7 @@ const sitemap = [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
   ...ROUTES.filter((r) => !r.noindex).map(
-    (r) => `  <url>\n    <loc>${absoluteUrl(r.path)}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`,
+    (r) => `  <url>\n    <loc>${absoluteUrl(publicPath(r))}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`,
   ),
   '</urlset>',
   '',
@@ -140,7 +164,11 @@ const llms = [
   '',
   '## Pages',
   '',
-  ...ROUTES.filter((r) => !r.noindex).map((r) => `- [${r.label}](${absoluteUrl(r.path)}): ${r.description}`),
+  ...ROUTES.filter((r) => !r.noindex && langOf(r) === 'en').map((r) => `- [${r.label}](${absoluteUrl(publicPath(r))}): ${r.description}`),
+  '',
+  '## Pages in Arabic',
+  '',
+  ...ROUTES.filter((r) => !r.noindex && langOf(r) === 'ar').map((r) => `- [${r.label}](${absoluteUrl(publicPath(r))}): ${r.description}`),
   '',
 ].join('\n');
 await fs.writeFile(path.join(distDir, 'llms.txt'), llms);

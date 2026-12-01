@@ -3,8 +3,16 @@ import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence, useScroll, useSpring } from "motion/react";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/src/lib/utils";
+import { findRoute, publicPath } from "@/src/seo/routes";
 
-const navLinks = [
+const navLinksAr = [
+  { name: "عزل الأسطح", path: "/ar/roof-waterproofing" },
+  { name: "معالجة النش", path: "/ar/damp-treatment" },
+  { name: "كشف التسرّب", path: "/ar/leak-detection" },
+  { name: "تواصل معنا", path: "/ar/contact" },
+];
+
+const navLinksEn = [
   { name: "About", path: "/about" },
   { name: "Work", path: "/work" },
   { name: "Services", path: "/services" },
@@ -35,9 +43,19 @@ export default function Header() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // The Home hero is a dark photograph that runs up behind the header, so until
-  // the visitor scrolls the logo and links switch to light-on-dark.
-  const onHero = location.pathname === "/" && !isScrolled;
+  const isArabic = location.pathname === "/ar" || location.pathname.startsWith("/ar/");
+  const navLinks = isArabic ? navLinksAr : navLinksEn;
+  const homePath = isArabic ? "/ar/" : "/";
+
+  // The same page in the other language, or that language's home page.
+  const alternate = findRoute(location.pathname).alternate;
+  const switchTo = alternate ? publicPath(findRoute(alternate)) : isArabic ? "/" : "/ar/";
+  const switchLabel = isArabic ? "English" : "العربية";
+
+  // Both home pages open on a dark photograph that runs up behind the header, so
+  // until the visitor scrolls the logo and links switch to light-on-dark.
+  const onHome = location.pathname === "/" || location.pathname === "/ar" || location.pathname === "/ar/";
+  const onHero = onHome && !isScrolled;
 
   useEffect(() => {
     setIsMobileMenuOpen(false);
@@ -56,7 +74,7 @@ export default function Header() {
       )}
     >
       <div className="container-custom flex items-center justify-between">
-        <Link to="/" className="flex items-center group">
+        <Link to={homePath} className="flex items-center group">
           <img 
             src="/logo-header.webp" 
             alt="KMC | Kassem Mansour Co. waterproofing" 
@@ -78,7 +96,7 @@ export default function Header() {
               key={link.path}
               to={link.path}
               className={cn(
-                "text-xs font-bold uppercase tracking-[0.2em] transition-colors",
+                isArabic ? "text-[15px] font-semibold transition-colors" : "text-xs font-bold uppercase tracking-[0.2em] transition-colors",
                 onHero
                   ? "text-paper/90 hover:text-white"
                   : cn("hover:text-blue-ink", location.pathname === link.path ? "text-blue-ink" : "text-ink-soft")
@@ -88,17 +106,32 @@ export default function Header() {
             </Link>
           ))}
           <Link
-            to="/contact"
-            className="px-6 py-3 bg-blue-deep text-white text-[10px] font-bold uppercase tracking-[0.25em] rounded-sm hover:bg-ink transition-all transform active:scale-95 ml-4"
+            to={switchTo}
+            lang={isArabic ? "en" : "ar"}
+            hrefLang={isArabic ? "en" : "ar"}
+            className={cn(
+              "transition-colors",
+              isArabic ? "text-xs font-bold uppercase tracking-[0.2em]" : "text-[15px] font-semibold",
+              onHero ? "text-paper/90 hover:text-white" : "text-ink-soft hover:text-blue-ink"
+            )}
           >
-            Enquire
+            {switchLabel}
+          </Link>
+          <Link
+            to={isArabic ? "/ar/contact" : "/contact"}
+            className={cn(
+              "px-6 py-3 bg-blue-deep text-white rounded-sm hover:bg-ink transition-all transform active:scale-95 ms-4",
+              isArabic ? "text-sm font-semibold" : "text-[10px] font-bold uppercase tracking-[0.25em]"
+            )}
+          >
+            {isArabic ? "اطلب كشف" : "Enquire"}
           </Link>
         </nav>
 
         {/* Mobile Toggle */}
         <button
           className={cn("lg:hidden", onHero ? "text-paper" : "text-ink")}
-          aria-label="Open menu"
+          aria-label={isArabic ? "افتح القائمة" : "Open menu"}
           onClick={() => setIsMobileMenuOpen(true)}
         >
           <Menu size={28} />
@@ -109,15 +142,15 @@ export default function Header() {
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, x: "100%" }}
+            initial={{ opacity: 0, x: isArabic ? "-100%" : "100%" }}
             animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: "100%" }}
+            exit={{ opacity: 0, x: isArabic ? "-100%" : "100%" }}
             transition={{ type: "spring", damping: 30, stiffness: 300 }}
             className="fixed inset-0 z-[200] bg-paper flex flex-col p-8"
           >
             <div className="flex justify-between items-center mb-16">
               <img src="/logo-header.webp" alt="KMC" width={640} height={237} className="h-16 w-auto" />
-              <button onClick={() => setIsMobileMenuOpen(false)} aria-label="Close menu" className="text-ink">
+              <button onClick={() => setIsMobileMenuOpen(false)} aria-label={isArabic ? "سكّر القائمة" : "Close menu"} className="text-ink">
                 <X size={32} />
               </button>
             </div>
@@ -131,16 +164,24 @@ export default function Header() {
                 >
                   <Link
                     to={link.path}
-                    className="font-display text-6xl text-ink hover:text-blue transition-colors"
+                    className={cn("font-display text-ink hover:text-blue transition-colors", isArabic ? "text-4xl" : "text-6xl")}
                   >
                     {link.name}
                   </Link>
                 </motion.div>
               ))}
+              <Link
+                to={switchTo}
+                lang={isArabic ? "en" : "ar"}
+                hrefLang={isArabic ? "en" : "ar"}
+                className="text-lg font-semibold text-blue-ink"
+              >
+                {switchLabel}
+              </Link>
             </div>
             <div className="mt-auto border-t border-blue-soft pt-8">
-              <p className="text-xs uppercase tracking-widest text-ink-mute mb-4">Official Monograph</p>
-              <p className="font-display italic text-blue text-2xl">Since 1971</p>
+              <p className="text-xs uppercase tracking-widest text-ink-mute mb-4">{isArabic ? "قاسم منصور · KMC" : "Official Monograph"}</p>
+              <p className="font-display italic text-blue text-2xl">{isArabic ? "منذ 1971" : "Since 1971"}</p>
             </div>
           </motion.div>
         )}
