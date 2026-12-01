@@ -16,6 +16,11 @@ const organization = () => ({
   alternateName: [SITE.shortName, "KMC Lebanon"],
   description:
     "Architect-led waterproofing consultancy and application for institutional, healthcare, banking, commercial and residential buildings in Lebanon.",
+  // Separates KMC from similarly named firms (a materials supplier, a medical centre)
+  // without naming them, using only what /services already says.
+  disambiguatingDescription:
+    "Kassem Mansour Co. (KMC) is an independent waterproofing consultancy and contractor in Beirut, Lebanon, led by Eng. Kassem Mansour. It is not a manufacturer's agent and chooses waterproofing systems for each building on their technical merit.",
+  slogan: "Five Decades. Still dry.",
   url: absoluteUrl("/"),
   logo: absoluteUrl(SITE.logo),
   image: absoluteUrl(SITE.ogImage),
@@ -38,6 +43,8 @@ const organization = () => ({
     "Crystalline waterproofing",
     "Injection and crack repair",
     "Leak detection",
+    "Flood testing",
+    "Dampness treatment",
   ],
   contactPoint: {
     "@type": "ContactPoint",

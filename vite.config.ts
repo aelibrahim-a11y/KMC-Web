@@ -15,6 +15,11 @@ export default defineConfig(({mode}) => {
       __KMC_PROJECTS_CSV__: JSON.stringify(
         fs.readFileSync(path.resolve(__dirname, 'public/kmc_projects.csv'), 'utf8'),
       ),
+      // Number of projects in the ledger (data rows, header excluded), for page descriptions.
+      __KMC_PROJECT_COUNT__: JSON.stringify(
+        fs.readFileSync(path.resolve(__dirname, 'public/kmc_projects.csv'), 'utf8')
+          .split(/\r?\n/).slice(1).filter((line) => line.trim()).length,
+      ),
     },
     build: {
       // Read by scripts/prerender.mjs to preload each page's own JavaScript chunk.

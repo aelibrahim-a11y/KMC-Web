@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { cn } from "@/src/lib/utils";
 import { enterFrom } from "@/src/lib/firstLoad";
 import HomeHero from "@/src/components/HomeHero";
+import LandmarkWork from "@/src/components/LandmarkWork";
 import { ChevronDown, ArrowRight, Shield, Award, Landmark, HardHat, FileText } from "lucide-react";
 import { parseProjectsCSV, computeProjectStats } from "@/src/utils/projectParser";
 import { BUNDLED_PROJECTS, BUNDLED_STATS } from "@/src/data/projects";
@@ -114,6 +115,9 @@ export default function Home() {
       {/* 1. HERO: full-width photograph, see HomeHero.tsx */}
       <HomeHero projectCount={projectCount} />
 
+      {/* 1b. Named landmark projects from the ledger */}
+      <LandmarkWork />
+
       {/* 2. PRACTICE INTRO */}
       <section className="py-32 bg-paper border-t border-blue-mist">
         <div className="container-custom grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
@@ -134,19 +138,19 @@ export default function Home() {
           <div className="grid grid-cols-2 gap-8 md:gap-16">
             <div className="flex flex-col items-center">
               <AnimatedCounter target={55} value={0} suffix="+" />
-              <p className="text-[10px] uppercase tracking-widest text-ink-faint font-bold">Years of Practice</p>
+              <p className="text-[10px] uppercase tracking-widest text-ink-mute font-bold">Years of Practice</p>
             </div>
             <div className="flex flex-col items-center">
               <AnimatedCounter target={projectCount} value={0} suffix="" />
-              <p className="text-[10px] uppercase tracking-widest text-ink-faint font-bold">Sealed Landmarks</p>
+              <p className="text-[10px] uppercase tracking-widest text-ink-mute font-bold">Sealed Landmarks</p>
             </div>
             <div className="flex flex-col items-center">
               <AnimatedCounter target={totalArea} value={0} suffix=" m²" />
-              <p className="text-[10px] uppercase tracking-widest text-ink-faint font-bold">Waterproofed Footprints</p>
+              <p className="text-[10px] uppercase tracking-widest text-ink-mute font-bold">Waterproofed Footprints</p>
             </div>
             <div className="flex flex-col items-center">
               <AnimatedCounter target={100} value={0} suffix="%" />
-              <p className="text-[10px] uppercase tracking-widest text-ink-faint font-bold">Design Success</p>
+              <p className="text-[10px] uppercase tracking-widest text-ink-mute font-bold">Design Success</p>
             </div>
           </div>
         </div>
@@ -180,7 +184,7 @@ export default function Home() {
                   {pillar.id}
                 </span>
                 <h3 className="text-2xl mb-4 text-paper font-semibold">{pillar.title}</h3>
-                <p className="text-ink-faint text-sm leading-relaxed">
+                <p className="text-ink-mute text-sm leading-relaxed">
                   {pillar.desc}
                 </p>
               </motion.div>
@@ -194,8 +198,8 @@ export default function Home() {
         <div className="container-custom">
           <div className="max-w-3xl mb-20">
             <div className="flex items-center gap-3 mb-6">
-              <Landmark className="text-blue w-5 h-5" />
-              <span className="text-[11px] uppercase tracking-[0.4em] font-bold text-blue">Institutional Trust</span>
+              <Landmark className="text-blue-ink w-5 h-5" />
+              <span className="text-[11px] uppercase tracking-[0.4em] font-bold text-blue-ink">Institutional Trust</span>
             </div>
             <h2 className="text-5xl md:text-7xl font-bold leading-tight text-ink mb-6">
               Clients & Partners
@@ -217,15 +221,15 @@ export default function Home() {
                 <div className="h-full flex flex-col justify-between">
                   <div>
                     <span className="text-[9px] uppercase font-mono tracking-widest text-gold-soft mb-3 block">PRINCIPAL REFERENCE</span>
-                    <h4 className="font-display font-bold text-lg text-ink line-clamp-2 leading-tight mb-2">
+                    <h3 className="font-display font-bold text-lg text-ink line-clamp-2 leading-tight mb-2">
                       {client.name}
-                    </h4>
+                    </h3>
                     <p className="text-xs text-ink-soft italic font-display mb-6">
                       {client.subtitle}
                     </p>
                   </div>
                   <div className="border-t border-blue-soft/20 pt-4">
-                    <p className="text-[10px] uppercase tracking-widest text-ink-faint font-bold font-mono">
+                    <p className="text-[10px] uppercase tracking-widest text-ink-mute font-bold font-mono">
                       {client.role}
                     </p>
                   </div>
@@ -257,9 +261,9 @@ export default function Home() {
                 className="relative bg-paper"
               >
                 <div className="w-12 h-12 bg-paper border border-blue-soft rounded-full flex items-center justify-center mb-8 bg-white relative z-10 shadow-sm">
-                  <span className="font-display text-blue text-lg font-bold">{step.id}</span>
+                  <span className="font-display text-blue-ink text-lg font-bold">{step.id}</span>
                 </div>
-                <h4 className="text-xl font-bold uppercase tracking-widest text-ink mb-4">{step.title}</h4>
+                <h3 className="text-xl font-bold uppercase tracking-widest text-ink mb-4">{step.title}</h3>
                 <p className="text-ink-soft text-sm leading-relaxed">
                   {step.desc}
                 </p>
@@ -301,7 +305,7 @@ export default function Home() {
             <div className="font-display italic text-blue text-4xl mb-12">
               Kassem Mansour
             </div>
-            <Link to="/about" className="group flex items-center gap-3 text-xs font-bold uppercase tracking-[0.3em] text-blue hover:text-blue-deep transition-colors">
+            <Link to="/about" className="group flex items-center gap-3 text-xs font-bold uppercase tracking-[0.3em] text-blue-ink hover:text-blue-deep transition-colors">
               Read the legacy letter <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>
@@ -320,13 +324,13 @@ export default function Home() {
           <div className="flex flex-col md:flex-row justify-center gap-6 items-center">
             <Link 
               to="/contact" 
-              className="px-12 py-6 bg-blue text-white text-[12px] font-bold uppercase tracking-[0.3em] rounded-sm hover:bg-blue-deep transition-all transform hover:-translate-y-1 shadow-lg shadow-blue/20"
+              className="px-12 py-6 bg-blue-deep text-white text-[12px] font-bold uppercase tracking-[0.3em] rounded-sm hover:bg-ink transition-all transform hover:-translate-y-1 shadow-lg shadow-blue/20"
             >
               Start the conversation
             </Link>
             <a 
               href="tel:+96176717161"
-              className="flex items-center gap-4 text-xs font-bold uppercase tracking-[0.3em] text-ink hover:text-blue transition-colors font-mono"
+              className="flex items-center gap-4 text-xs font-bold uppercase tracking-[0.3em] text-ink hover:text-blue-ink transition-colors font-mono"
             >
               +961 76 717 161
             </a>

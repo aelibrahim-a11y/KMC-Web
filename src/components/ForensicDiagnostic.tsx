@@ -328,7 +328,7 @@ ${result.recommendedSikaTiles}
         <div>
           <div className="flex items-center gap-2 mb-2">
             <span className="w-2 h-2 rounded-full bg-blue animate-pulse" />
-            <span className="text-[10px] font-mono font-bold text-blue uppercase tracking-widest">
+            <span className="text-[10px] font-mono font-bold text-blue-ink uppercase tracking-widest">
               Forensic Seepage Pathology Engine
             </span>
           </div>
@@ -342,13 +342,13 @@ ${result.recommendedSikaTiles}
         
         {/* Status indicator */}
         {!showResult ? (
-          <div className="bg-blue/5 border border-blue-soft/30 px-3 py-1.5 rounded-sm flex items-center gap-2 self-start md:self-center font-mono text-[9px] font-bold text-blue uppercase tracking-wider">
+          <div className="bg-blue/5 border border-blue-soft/30 px-3 py-1.5 rounded-sm flex items-center gap-2 self-start md:self-center font-mono text-[9px] font-bold text-blue-ink uppercase tracking-wider">
             <span>Step {currentStep + 1} of {totalSteps}</span>
           </div>
         ) : (
           <button 
             onClick={restartQuiz} 
-            className="text-[10px] font-mono font-bold uppercase tracking-widest text-blue hover:text-blue-deep transition-all border border-blue-soft/30 px-3 py-1.5 rounded-sm hover:bg-blue/5"
+            className="text-[10px] font-mono font-bold uppercase tracking-widest text-blue-ink hover:text-blue-deep transition-all border border-blue-soft/30 px-3 py-1.5 rounded-sm hover:bg-blue/5"
           >
             Restart Audit
           </button>
@@ -375,7 +375,7 @@ ${result.recommendedSikaTiles}
 
             {/* Current Question Block */}
             <div className="space-y-2">
-              <span className="text-[9px] font-mono text-gold-soft uppercase tracking-widest font-bold">
+              <span className="text-[9px] font-mono text-gold-ink uppercase tracking-widest font-bold">
                 Question {currentStep + 1} · {DIAGNOSTIC_QUESTIONS[currentStep].label}
               </span>
               <h4 className="font-display font-medium text-lg md:text-xl text-ink tracking-tight">
@@ -407,13 +407,13 @@ ${result.recommendedSikaTiles}
                         </p>
                       </div>
                       <div className={`w-4 h-4 rounded-full border shrink-0 flex items-center justify-center mt-0.5 ${
-                        isSelected ? "bg-blue border-blue text-white" : "border-ink/10 group-hover:border-blue"
+                        isSelected ? "bg-blue-deep border-blue text-white" : "border-ink/10 group-hover:border-blue"
                       }`}>
                         {isSelected && <Check size={10} />}
                       </div>
                     </div>
                     {opt.metadata && (
-                      <div className="mt-3 pt-3 border-t border-blue-soft/10 text-[9px] font-mono text-ink-faint uppercase font-bold tracking-widest">
+                      <div className="mt-3 pt-3 border-t border-blue-soft/10 text-[9px] font-mono text-ink-mute uppercase font-bold tracking-widest">
                         {opt.metadata}
                       </div>
                     )}
@@ -428,12 +428,12 @@ ${result.recommendedSikaTiles}
                 type="button"
                 onClick={handlePrevStep}
                 disabled={currentStep === 0}
-                className="text-[10px] font-mono uppercase tracking-widest font-bold text-ink-faint hover:text-ink disabled:opacity-20 flex items-center gap-1.5 transition-colors"
+                className="text-[10px] font-mono uppercase tracking-widest font-bold text-ink-mute hover:text-ink disabled:opacity-20 flex items-center gap-1.5 transition-colors"
               >
                 <ArrowLeft className="w-3.5 h-3.5" /> Back
               </button>
               
-              <span className="text-[10px] font-mono text-ink-faint font-semibold uppercase tracking-wider">
+              <span className="text-[10px] font-mono text-ink-mute font-semibold uppercase tracking-wider">
                 Select an option to advance
               </span>
             </div>
@@ -451,8 +451,8 @@ ${result.recommendedSikaTiles}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-stone-900 border border-stone-800 p-6 rounded-sm text-white">
               <div>
                 <div className="flex items-center gap-2 mb-1.5">
-                  <AlertTriangle className="w-4 h-4 text-gold animate-pulse" />
-                  <span className="text-[9px] font-mono font-bold text-gold uppercase tracking-widest">
+                  <AlertTriangle className="w-4 h-4 text-gold-ink animate-pulse" />
+                  <span className="text-[9px] font-mono font-bold text-gold-ink uppercase tracking-widest">
                     AI Diagnostic assessment Model Output
                   </span>
                 </div>
@@ -465,7 +465,7 @@ ${result.recommendedSikaTiles}
                 <span className="font-mono text-[9px] font-bold text-stone-400 uppercase tracking-widest">
                   Urgency Index
                 </span>
-                <span className="font-mono text-xs font-bold text-gold tracking-wider mt-0.5">
+                <span className="font-mono text-xs font-bold text-gold-ink tracking-wider mt-0.5">
                   {result.estimatedUrgency}
                 </span>
               </div>
@@ -477,8 +477,8 @@ ${result.recommendedSikaTiles}
               <div className="lg:col-span-7 space-y-6">
                 <div>
                   <div className="flex items-center gap-2">
-                    <Layers className="w-4 h-4 text-blue" />
-                    <span className="text-[10px] font-mono text-ink-faint font-bold uppercase tracking-widest">
+                    <Layers className="w-4 h-4 text-blue-ink" />
+                    <span className="text-[10px] font-mono text-ink-mute font-bold uppercase tracking-widest">
                       Intervention Classification
                     </span>
                   </div>
@@ -491,7 +491,7 @@ ${result.recommendedSikaTiles}
                 </div>
 
                 <div className="space-y-2">
-                  <p className="text-[10px] font-mono text-ink-faint font-bold uppercase tracking-widest">
+                  <p className="text-[10px] font-mono text-ink-mute font-bold uppercase tracking-widest">
                     Diagnostic Pathology Analysis
                   </p>
                   <p className="text-sm text-ink-soft leading-relaxed bg-paper-2 p-4 rounded-sm border border-blue-soft/10">
@@ -501,13 +501,13 @@ ${result.recommendedSikaTiles}
 
                 {/* Tactical Action Plan */}
                 <div className="space-y-4">
-                  <p className="text-[10px] font-mono text-ink-faint font-bold uppercase tracking-widest">
+                  <p className="text-[10px] font-mono text-ink-mute font-bold uppercase tracking-widest">
                     Tactical Sequence Actions recommended by KMC
                   </p>
                   <div className="space-y-3">
                     {result.mechanicsList.map((mech, idx) => (
                       <div key={idx} className="flex items-start gap-3 text-xs leading-relaxed text-ink">
-                        <span className="w-5 h-5 rounded-full bg-blue/15 text-blue text-[10px] font-mono font-bold flex items-center justify-center shrink-0 mt-0.5">
+                        <span className="w-5 h-5 rounded-full bg-blue/15 text-blue-ink text-[10px] font-mono font-bold flex items-center justify-center shrink-0 mt-0.5">
                           {idx + 1}
                         </span>
                         <span>{mech}</span>
@@ -535,7 +535,7 @@ ${result.recommendedSikaTiles}
                   </div>
 
                   <div>
-                    <span className="text-[9px] font-mono text-ink-faint uppercase font-bold tracking-widest block mb-1">
+                    <span className="text-[9px] font-mono text-ink-mute uppercase font-bold tracking-widest block mb-1">
                       Regulation Clause
                     </span>
                     <p className="text-xs text-ink leading-relaxed bg-paper p-3 rounded-sm border border-blue-soft/10">
@@ -544,7 +544,7 @@ ${result.recommendedSikaTiles}
                   </div>
 
                   <div>
-                    <span className="text-[9px] font-mono text-ink-faint uppercase font-bold tracking-widest block mb-1">
+                    <span className="text-[9px] font-mono text-ink-mute uppercase font-bold tracking-widest block mb-1">
                       Target Material Suite
                     </span>
                     <p className="text-xs text-ink font-mono font-bold leading-relaxed">
@@ -557,7 +557,7 @@ ${result.recommendedSikaTiles}
                   {!showContactForm ? (
                     <button
                       onClick={() => setShowContactForm(true)}
-                      className="w-full py-3 bg-blue text-white text-xs font-bold uppercase tracking-widest rounded-sm hover:bg-blue-deep transition-all flex items-center justify-center gap-2 shadow-md shadow-blue/10"
+                      className="w-full py-3 bg-blue-deep text-white text-xs font-bold uppercase tracking-widest rounded-sm hover:bg-ink transition-all flex items-center justify-center gap-2 shadow-md shadow-blue/10"
                     >
                       Export Diagnostic to KMC <ArrowRight className="w-3.5 h-3.5" />
                     </button>
@@ -568,7 +568,7 @@ ${result.recommendedSikaTiles}
                       className="space-y-4 text-left"
                     >
                       <div>
-                        <label className="block text-[9px] font-mono text-ink-faint font-bold uppercase tracking-widest mb-1">
+                        <label className="block text-[9px] font-mono text-ink-mute font-bold uppercase tracking-widest mb-1">
                           Your Name
                         </label>
                         <input
@@ -582,7 +582,7 @@ ${result.recommendedSikaTiles}
 
                       <div className="grid grid-cols-2 gap-3">
                         <div>
-                          <label className="block text-[9px] font-mono text-ink-faint font-bold uppercase tracking-widest mb-1">
+                          <label className="block text-[9px] font-mono text-ink-mute font-bold uppercase tracking-widest mb-1">
                             Email
                           </label>
                           <input
@@ -594,7 +594,7 @@ ${result.recommendedSikaTiles}
                           />
                         </div>
                         <div>
-                          <label className="block text-[9px] font-mono text-ink-faint font-bold uppercase tracking-widest mb-1">
+                          <label className="block text-[9px] font-mono text-ink-mute font-bold uppercase tracking-widest mb-1">
                             Phone
                           </label>
                           <input
@@ -608,7 +608,7 @@ ${result.recommendedSikaTiles}
                       </div>
 
                       <div>
-                        <label className="block text-[9px] font-mono text-ink-faint font-bold uppercase tracking-widest mb-1">
+                        <label className="block text-[9px] font-mono text-ink-mute font-bold uppercase tracking-widest mb-1">
                           Local site / Town Name (Optional)
                         </label>
                         <input
@@ -621,7 +621,7 @@ ${result.recommendedSikaTiles}
                       </div>
 
                       <div>
-                        <span className="block text-[9px] font-mono text-ink-faint font-bold uppercase tracking-widest mb-2">
+                        <span className="block text-[9px] font-mono text-ink-mute font-bold uppercase tracking-widest mb-2">
                           Transmit Assembly Spec by
                         </span>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -637,7 +637,7 @@ ${result.recommendedSikaTiles}
                           <button
                             onClick={() => handleExport("whatsapp")}
                             disabled={!userData.name}
-                            className="w-full py-3 bg-blue text-white text-xs font-bold uppercase tracking-widest rounded-sm hover:bg-blue-deep transition-all flex items-center justify-center gap-2 shadow-md shadow-blue/10 disabled:opacity-40 disabled:cursor-not-allowed"
+                            className="w-full py-3 bg-blue-deep text-white text-xs font-bold uppercase tracking-widest rounded-sm hover:bg-ink transition-all flex items-center justify-center gap-2 shadow-md shadow-blue/10 disabled:opacity-40 disabled:cursor-not-allowed"
                           >
                             <MessageCircle className="w-3.5 h-3.5" />
                             {sentVia === "whatsapp" ? "WhatsApp Opened" : "WhatsApp"}
@@ -654,7 +654,7 @@ ${result.recommendedSikaTiles}
 
             {/* Bottom Notice Info Board */}
             <div className="bg-paper-2 border border-blue-soft/20 p-4 rounded-sm flex items-start gap-4">
-              <Compass className="w-5 h-5 text-blue shrink-0 mt-0.5" />
+              <Compass className="w-5 h-5 text-blue-ink shrink-0 mt-0.5" />
               <div>
                 <h5 className="text-xs font-bold text-ink uppercase tracking-wider">
                   Important Pathology Limitation Notice
@@ -668,7 +668,7 @@ ${result.recommendedSikaTiles}
             <div className="flex items-center justify-center pt-4">
               <button
                 onClick={restartQuiz}
-                className="px-6 py-2 bg-blue-mist-soft border border-blue-soft/20 rounded-sm text-xs font-semibold text-ink hover:text-blue hover:bg-blue-mist"
+                className="px-6 py-2 bg-blue-mist-soft border border-blue-soft/20 rounded-sm text-xs font-semibold text-ink hover:text-blue-ink hover:bg-blue-mist"
               >
                 Restart Diagnostic
               </button>

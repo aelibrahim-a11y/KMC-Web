@@ -18,15 +18,15 @@ export default function Footer() {
           </div>
           
           <div className="flex flex-col gap-4">
-            <h4 className="text-[10px] font-bold uppercase tracking-widest text-ink-faint">Practice</h4>
-            <Link to="/about" className="text-sm text-ink-soft hover:text-blue transition-colors">About & Founder</Link>
-            <Link to="/work" className="text-sm text-ink-soft hover:text-blue transition-colors">Work / Portfolio</Link>
-            <Link to="/services" className="text-sm text-ink-soft hover:text-blue transition-colors">Services</Link>
-            <Link to="/sectors" className="text-sm text-ink-soft hover:text-blue transition-colors">Sectors</Link>
+            <h2 className="text-[10px] font-bold uppercase tracking-widest text-ink-mute">Practice</h2>
+            <Link to="/about" className="text-sm text-ink-soft hover:text-blue-ink transition-colors">About & Founder</Link>
+            <Link to="/work" className="text-sm text-ink-soft hover:text-blue-ink transition-colors">Work / Portfolio</Link>
+            <Link to="/services" className="text-sm text-ink-soft hover:text-blue-ink transition-colors">Services</Link>
+            <Link to="/sectors" className="text-sm text-ink-soft hover:text-blue-ink transition-colors">Sectors</Link>
           </div>
 
           <div className="flex flex-col gap-4">
-            <h4 className="text-[10px] font-bold uppercase tracking-widest text-ink-faint">Location</h4>
+            <h2 className="text-[10px] font-bold uppercase tracking-widest text-ink-mute">Location</h2>
             <p className="text-sm text-ink-soft leading-relaxed">
               Beirut, Lebanon
             </p>
@@ -36,23 +36,23 @@ export default function Footer() {
           </div>
 
           <div className="flex flex-col gap-4 text-right md:items-end">
-            <h4 className="text-[10px] font-bold uppercase tracking-widest text-ink-faint">Contact</h4>
-            <a href="mailto:contact@kmc-lb.com" className="text-sm text-ink-soft hover:text-blue transition-colors">
+            <h2 className="text-[10px] font-bold uppercase tracking-widest text-ink-mute">Contact</h2>
+            <a href="mailto:contact@kmc-lb.com" className="text-sm text-ink-soft hover:text-blue-ink transition-colors">
               contact@kmc-lb.com
             </a>
-            <a href="mailto:eng.kassem@kmc-lb.com" className="text-sm text-ink-soft hover:text-blue transition-colors">
+            <a href="mailto:eng.kassem@kmc-lb.com" className="text-sm text-ink-soft hover:text-blue-ink transition-colors">
               eng.kassem@kmc-lb.com
             </a>
           </div>
         </div>
         
         <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-blue-mist gap-4">
-          <p className="text-[10px] uppercase tracking-[0.2em] text-ink-faint">
+          <p className="text-[10px] uppercase tracking-[0.2em] text-ink-mute">
             © Kassem Mansour Co. · Beirut · Lebanon · {romanYear}
           </p>
           <div className="flex gap-8">
-            <Link to="/legal" className="text-[10px] uppercase tracking-[0.2em] text-ink-faint hover:text-blue transition-colors">Legal</Link>
-            <Link to="/privacy" className="text-[10px] uppercase tracking-[0.2em] text-ink-faint hover:text-blue transition-colors">Privacy</Link>
+            <Link to="/legal" className="text-[10px] uppercase tracking-[0.2em] text-ink-mute hover:text-blue-ink transition-colors">Legal</Link>
+            <Link to="/privacy" className="text-[10px] uppercase tracking-[0.2em] text-ink-mute hover:text-blue-ink transition-colors">Privacy</Link>
           </div>
         </div>
       </div>

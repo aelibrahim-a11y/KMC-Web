@@ -38,8 +38,8 @@ export default function Sectors() {
                 whileHover={{ y: -10 }}
                 className="group p-10 bg-paper-2 border border-blue-soft/20 rounded-sm hover:border-blue transition-all"
               >
-                <span className="font-display text-xs text-gold mb-6 block tracking-widest">{sector.id}</span>
-                <h3 className="text-2xl text-ink mb-6 group-hover:text-blue transition-colors">{sector.name}</h3>
+                <span className="font-display text-xs text-gold-ink mb-6 block tracking-widest">{sector.id}</span>
+                <h2 className="text-2xl text-ink mb-6 group-hover:text-blue transition-colors">{sector.name}</h2>
                 <p className="text-ink-soft text-sm leading-relaxed mb-8">
                   {sector.desc}
                 </p>
@@ -63,7 +63,7 @@ export default function Sectors() {
            </svg>
          </div>
          <div className="container-custom relative z-10 text-center px-6">
-            <span className="text-[10px] font-mono font-bold uppercase tracking-[0.4em] text-blue mb-4 block">Universal Applicability</span>
+            <span className="text-[10px] font-mono font-bold uppercase tracking-[0.4em] text-ink-soft mb-4 block">Universal Applicability</span>
             <h2 className="font-display italic text-4xl md:text-6xl text-ink font-semibold">Standardization across all engineering domains.</h2>
             <div className="w-16 h-[2px] bg-gold mx-auto mt-8" />
          </div>

@@ -4,6 +4,9 @@
  *
  * Titles: aim for 50-60 characters. Descriptions: 140-160 characters.
  */
+/** Rows in public/kmc_projects.csv, counted at build time (see vite.config.ts). */
+declare const __KMC_PROJECT_COUNT__: number;
+
 export type SchemaPageType = "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage";
 
 export interface RouteSeo {
@@ -37,8 +40,7 @@ export const ROUTES: RouteSeo[] = [
     path: "/work",
     label: "Work",
     title: "Waterproofing Projects in Lebanon | KMC Project Ledger",
-    description:
-      "Browse 80+ documented KMC waterproofing projects across Lebanon: roofs, basements and terraces for hospitals, banks, schools and government buildings.",
+    description: `Browse ${__KMC_PROJECT_COUNT__} documented KMC waterproofing projects across Lebanon: roofs, basements and terraces for hospitals, banks, schools and government buildings.`,
     schemaType: "CollectionPage",
   },
   {
@@ -64,6 +66,25 @@ export const ROUTES: RouteSeo[] = [
     description:
       "Request a waterproofing consultation, leak investigation or specification review. Call +961 76 717 161 or send your project details to KMC in Beirut.",
     schemaType: "ContactPage",
+  },
+  // Kept out of search results and the sitemap: they are for visitors, not searchers.
+  {
+    path: "/legal",
+    label: "Legal notice",
+    title: "Legal Notice | Kassem Mansour Co.",
+    description:
+      "Who runs the Kassem Mansour Co. website, how to read the information and project references on it, trademarks and copyright.",
+    schemaType: "WebPage",
+    noindex: true,
+  },
+  {
+    path: "/privacy",
+    label: "Privacy notice",
+    title: "Privacy Notice | Kassem Mansour Co.",
+    description:
+      "The Kassem Mansour Co. website sets no cookies or trackers and keeps nothing you type. How enquiries by email and WhatsApp are handled.",
+    schemaType: "WebPage",
+    noindex: true,
   },
 ];
 

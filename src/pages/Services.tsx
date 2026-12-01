@@ -85,10 +85,10 @@ export default function Services() {
                  transition={{ delay: i * 0.1 }}
                  className="bg-ink text-paper p-10 rounded-sm relative overflow-hidden group"
               >
-                <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:opacity-20 transition-opacity">
+                <div aria-hidden="true" className="absolute top-0 right-0 p-8 opacity-10 group-hover:opacity-20 transition-opacity">
                    <span className="font-display text-9xl leading-none">{s.roman}</span>
                 </div>
-                <h3 className="text-2xl mb-12 relative z-10">{s.title}</h3>
+                <h2 className="text-2xl mb-12 relative z-10">{s.title}</h2>
                 <ul className="space-y-4 relative z-10">
                   {s.bullets.map((b, j) => (
                     <li key={j} className="text-sm text-ink-faint flex gap-3">
@@ -117,12 +117,12 @@ export default function Services() {
                    i % 2 !== 0 && "md:flex-row-reverse"
                  )}>
                    <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 bg-white border-2 border-blue rounded-full z-10 hidden md:flex items-center justify-center">
-                      <span className="font-display text-blue text-sm">{m.num}</span>
+                      <span className="font-display text-blue-ink text-sm">{m.num}</span>
                    </div>
                    
                    <div className="w-full md:w-1/2 text-center md:text-left">
                      <span className="font-display text-6xl text-blue/10 mb-4 block md:hidden">{m.num}</span>
-                     <h4 className="text-2xl font-bold uppercase tracking-widest text-ink mb-6">{m.title}</h4>
+                     <h3 className="text-2xl font-bold uppercase tracking-widest text-ink mb-6">{m.title}</h3>
                      <p className="text-ink-soft text-lg leading-relaxed">{m.desc}</p>
                    </div>
                    <div className="w-full md:w-1/2" />
@@ -142,8 +142,8 @@ export default function Services() {
               {systems.map((s, i) => (
                 <div key={i} className="group pb-6 border-b border-blue-mist">
                   <div className="flex items-center gap-4 mb-2">
-                    <span className="text-xs font-bold text-gold">{String(i + 1).padStart(2, '0')}</span>
-                    <h5 className="text-lg font-bold text-ink group-hover:text-blue transition-colors">{s.title}</h5>
+                    <span className="text-xs font-bold text-gold-ink">{String(i + 1).padStart(2, '0')}</span>
+                    <h3 className="text-lg font-bold text-ink group-hover:text-blue-ink transition-colors">{s.title}</h3>
                   </div>
                   <p className="text-ink-soft text-sm pl-8">{s.desc}</p>
                 </div>
