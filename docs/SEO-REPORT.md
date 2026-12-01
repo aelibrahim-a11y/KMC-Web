@@ -1,7 +1,7 @@
 # KMC website — SEO setup report
 
 Scope: SEO setup for the static website of Kassem Mansour Co.
-Date: 1 December 2026 · Branch: `seo/setup` · Status: built and tested locally, **not yet deployed**
+Date: 1 December 2026 · Status: **live on www.kmc-lb.com** since 1 December 2026 · Search Console verified, sitemap submitted
 
 ## 1. What was wrong
 
@@ -84,15 +84,51 @@ Headlines themselves ("Five Decades. Still dry." etc.) are unchanged.
 | Pages in headless Chrome, desktop and mobile (local server) | Interactive in about 0.4 s, no console errors, same first-paint timing as the old build |
 | Client-side navigation | Title, description, canonical and structured data update on each page |
 
-Not tested: the live Hostinger server itself. Hostinger runs LiteSpeed, which reads the same `.htaccess` rules, but the first deploy should be followed by the five-minute check in section 4.
+### On the live site, after deployment
 
-## 4. To go live
+| Check on www.kmc-lb.com | Result |
+|---|---|
+| Six pages: own title, canonical, H1, structured data and full text in the HTML | Pass |
+| `/work` contains the 85 ledger projects in the HTML | Pass |
+| `/robots.txt`, `/sitemap.xml`, share image and icons | Served as real files |
+| Unknown addresses (`/anything-wrong`, `/legal`) | 404 status with the branded page |
+| `kmc-lb.com` to `www.kmc-lb.com` | 301 |
+| `/about/`, `/about.html`, `/index.html` | 301 to the clean address |
+| Home and Contact in Chrome | Interactive, no failed requests |
 
-1. `npm run build`, then upload the **contents of `dist/`** to `public_html` (replacing the old files, including `.htaccess`).
-2. Check in a browser: `/about` opens, `/anything-wrong` shows the 404 page, `kmc-lb.com` jumps to `www.kmc-lb.com`.
-3. Google Search Console: add the property `kmc-lb.com` (Domain property, verified by a DNS record), then submit `https://www.kmc-lb.com/sitemap.xml`. Needs access to the domain DNS.
-4. Bing Webmaster Tools: import from Search Console.
-5. Validate one page in Google's Rich Results Test and one link in the LinkedIn / Facebook share debuggers.
+The rewrite rules behave on Hostinger exactly as they did on the local Apache server.
+
+## 4. Go-live record
+
+| Step | Status |
+|---|---|
+| Build from `main` and publish to the live site | Done, 1 December 2026 |
+| Live checks (section 3) | Done |
+| Google Search Console: Domain property `kmc-lb.com`, verified by DNS record | Done |
+| Sitemap `https://www.kmc-lb.com/sitemap.xml` submitted | Done: status Success, 6 pages discovered |
+| Bing Webmaster Tools: import from Search Console | Open |
+| Google Rich Results Test, LinkedIn / Facebook share debuggers | Open |
+| Give the client access to the Search Console property (Settings > Users and permissions) | Open |
+
+### How this deployment was done
+
+The site runs as a Hostinger web app (framework: Vite, Node 22) that used to build automatically from the GitHub `main` branch. That Git connection is currently disconnected, so merging to `main` no longer deploys.
+
+For this release the output of `npm run build` (the contents of `dist/`) was uploaded straight into `public_html` with the hPanel File Manager: the `assets/` files first, then the pages and `.htaccess`.
+
+### Keep in mind
+
+- **Do not remove the DNS TXT record** on the root of `kmc-lb.com` that starts with `google-site-verification`. Search Console ownership depends on it.
+- **The Hostinger dashboard still shows the August deployment as "Current".** The files on the server are newer. Using "Roll back" there would restore the old, unoptimised site.
+- **Reconnecting GitHub is safe.** A build from `main` runs the same `npm run build` and produces the same output. It has to be done by the hosting account owner.
+- **Leftover files.** The previous build's `_redirects` file and 13 unused files in `assets/` are still on the server. They are not referenced and can be deleted at any time.
+- Google usually starts crawling within a few days. Search Console performance data appears after about a week.
+
+### To deploy again
+
+1. `npm run build`.
+2. Upload the contents of `dist/` into `public_html`, `assets/` first, replacing existing files and including the hidden `.htaccess`. Or reconnect the Git provider in hPanel and deploy `main`.
+3. Check: `/about` opens, a made-up address shows the 404 page, `kmc-lb.com` jumps to `www.kmc-lb.com`.
 
 ## 5. Recommendations (outside this setup)
 
