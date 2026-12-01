@@ -11,6 +11,7 @@ import Footer from "./components/Footer";
 import CustomCursor from "./components/CustomCursor";
 import WhatsAppButton from "./components/WhatsAppButton";
 import { applySeo, getSeo } from "./seo/head";
+import { markFirstPageShown } from "./lib/firstLoad";
 
 // Lazy-loaded Pages to significantly improve initial bundle size & mobile performance
 const Home = lazy(() => import("./pages/Home"));
@@ -48,6 +49,15 @@ function SeoManager() {
   return null;
 }
 
+// Sits inside the same Suspense boundary as the page, so its effect only runs
+// after the first page has hydrated. From then on entrance animations play.
+function FirstPageShown() {
+  useEffect(() => {
+    markFirstPageShown();
+  }, []);
+  return null;
+}
+
 /**
  * The router is supplied by the entry point: BrowserRouter in the browser
  * (src/main.tsx) and StaticRouter when prerendering (src/entry-server.tsx).
@@ -72,6 +82,7 @@ export default function App() {
                 <Route path="/contact" element={<Contact />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
+              <FirstPageShown />
             </Suspense>
           </AnimatePresence>
         </main>

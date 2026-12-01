@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import { enterFrom } from "@/src/lib/firstLoad";
 import { cn } from "@/src/lib/utils";
 import BlueprintDiagram from "@/src/components/BlueprintDiagram";
 import ForensicDiagnostic from "@/src/components/ForensicDiagnostic";
@@ -62,7 +63,7 @@ const systems = [
 export default function Services() {
   return (
     <motion.div 
-      initial={{ opacity: 0 }}
+      initial={enterFrom({ opacity: 0 })}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       className="bg-paper"
@@ -79,7 +80,7 @@ export default function Services() {
             {services.map((s, i) => (
               <motion.div 
                  key={i}
-                 initial={{ opacity: 0, y: 20 }}
+                 initial={enterFrom({ opacity: 0, y: 20 })}
                  whileInView={{ opacity: 1, y: 0 }}
                  transition={{ delay: i * 0.1 }}
                  className="bg-ink text-paper p-10 rounded-sm relative overflow-hidden group"

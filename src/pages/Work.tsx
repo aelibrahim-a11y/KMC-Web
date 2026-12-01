@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
+import { enterFrom } from "@/src/lib/firstLoad";
 import { Search, ChevronDown, ChevronUp, FileSpreadsheet, ShieldCheck, MapPin, HardHat, Calendar, SquareStack, Layers } from "lucide-react";
 import { cn } from "@/src/lib/utils";
 import { parseProjectsCSV, Project, computeProjectStats } from "@/src/utils/projectParser";
@@ -66,7 +67,7 @@ export default function Work() {
 
   return (
     <motion.div 
-      initial={{ opacity: 0 }}
+      initial={enterFrom({ opacity: 0 })}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       className="bg-paper min-h-screen"

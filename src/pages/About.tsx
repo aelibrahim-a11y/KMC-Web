@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import { enterFrom } from "@/src/lib/firstLoad";
 import { cn } from "@/src/lib/utils";
 
 const timelineEntries = [
@@ -10,7 +11,7 @@ const timelineEntries = [
 export default function About() {
   return (
     <motion.div 
-      initial={{ opacity: 0 }}
+      initial={enterFrom({ opacity: 0 })}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       className="bg-paper"

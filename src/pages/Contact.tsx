@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
+import { enterFrom } from "@/src/lib/firstLoad";
 import { ArrowRight, ArrowLeft, Check, Mail, MessageCircle } from "lucide-react";
 import { cn } from "@/src/lib/utils";
 import { Link } from "react-router-dom";
@@ -83,7 +84,7 @@ ${formData.details || "None provided"}
 
   return (
     <motion.div 
-      initial={{ opacity: 0 }}
+      initial={enterFrom({ opacity: 0 })}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       className="bg-paper flex flex-col items-center justify-center py-20 px-6 min-h-[80vh]"
@@ -118,7 +119,7 @@ ${formData.details || "None provided"}
           </div>
         )}
 
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" initial={false}>
           {step === 1 && (
             <motion.div
               key="step1"

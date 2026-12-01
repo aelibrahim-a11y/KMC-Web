@@ -1,5 +1,47 @@
 @import "tailwindcss";
 
+/*
+ * Brand fonts, served from this site instead of Google Fonts: one less
+ * connection to open before the page can render. Latin subset, variable weight.
+ */
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/fraunces-normal-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Fraunces";
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/fraunces-italic-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/fonts/manrope-normal-latin.woff2") format("woff2");
+}
+
+/*
+ * First page of a visit: the prerendered content fades in with CSS alone, so
+ * it is on screen before the JavaScript arrives. The class is on <html> in
+ * index.html and is removed once the page is interactive.
+ */
+@keyframes kmc-first-paint {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+html.first-paint main > * {
+  animation: kmc-first-paint 0.45s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.first-paint main > * { animation: none; }
+}
+
 @theme {
   --color-ink: #1F2A33;
   --color-ink-2: #323C46;
