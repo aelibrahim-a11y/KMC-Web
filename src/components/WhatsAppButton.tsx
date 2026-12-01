@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import { useLocation } from "react-router-dom";
 import { MessageCircle } from "lucide-react";
@@ -7,12 +8,36 @@ import { WHATSAPP_CHAT_URL } from "@/src/lib/enquiry";
  * Floating WhatsApp button. It sits in the bottom corner on the reading end of
  * the line: bottom-right on English pages, bottom-left on Arabic ones, so it
  * stays clear of the content that starts on the other side.
+ *
+ * On phones the first screen is full of the hero's own text and calls to
+ * action, and a fixed button there covers part of it (the stats row on the
+ * home pages). So below the md breakpoint the button waits until the visitor
+ * has scrolled 40% of a screen, then fades in. `invisible` also takes it out
+ * of the tab order and the accessibility tree while it is hidden. Larger
+ * screens always show it.
  */
 export default function WhatsAppButton() {
   const { pathname } = useLocation();
   const isArabic = pathname === "/ar" || pathname.startsWith("/ar/");
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > window.innerHeight * 0.4);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+
   return (
-    <div className="fixed bottom-6 end-6 z-50 flex flex-col items-end group">
+    <div
+      className={`fixed bottom-6 end-6 z-50 flex flex-col items-end group transition-[opacity,transform,visibility] duration-300 ${
+        scrolled ? "" : "max-md:invisible max-md:translate-y-3 max-md:opacity-0"
+      }`}
+    >
       <motion.div
         initial={{ opacity: 0, x: isArabic ? -20 : 20 }}
         whileInView={{ opacity: 1, x: 0 }}
