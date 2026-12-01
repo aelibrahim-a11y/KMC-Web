@@ -31,3 +31,4 @@ export async function render(url: string): Promise<string> {
 export {ROUTES, NOT_FOUND} from './seo/routes';
 export {getSeo, renderHeadTags} from './seo/head';
 export {SITE, absoluteUrl} from './seo/site';
+export {heroPreloadTags} from './data/heroImage';

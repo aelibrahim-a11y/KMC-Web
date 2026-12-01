@@ -1,9 +1,10 @@
-import { motion, useScroll, useTransform, useInView } from "motion/react";
+import { motion, useInView } from "motion/react";
 import { useRef, useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { cn } from "@/src/lib/utils";
 import { enterFrom } from "@/src/lib/firstLoad";
-import { ChevronDown, ArrowRight, Shield, Award, Landmark, HardHat, FileText, CheckCircle2 } from "lucide-react";
+import HomeHero from "@/src/components/HomeHero";
+import { ChevronDown, ArrowRight, Shield, Award, Landmark, HardHat, FileText } from "lucide-react";
 import { parseProjectsCSV, computeProjectStats } from "@/src/utils/projectParser";
 import { BUNDLED_PROJECTS, BUNDLED_STATS } from "@/src/data/projects";
 
@@ -83,16 +84,8 @@ const methodologySteps = [
 ];
 
 export default function Home() {
-  const heroRef = useRef(null);
   const [projectCount, setProjectCount] = useState(BUNDLED_PROJECTS.length || 85);
   const [totalArea, setTotalArea] = useState(BUNDLED_STATS.totalArea || 103000);
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"]
-  });
-
-  const heroOpacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
-  const heroY = useTransform(scrollYProgress, [0, 0.5], [0, -50]);
 
   useEffect(() => {
     // The figures above come from the CSV bundled at build time. This refresh
@@ -116,157 +109,10 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="overflow-hidden">
-      {/* 1. HERO SECTION (Redesigned to be custom typographic blueprint spec panel, completely imageless) */}
-      <section 
-        ref={heroRef}
-        className="relative min-h-[90vh] flex items-center pt-12 pb-24 overflow-hidden bg-paper"
-      >
-        <div className="container-custom grid grid-cols-1 lg:grid-cols-5 gap-16 items-center relative z-10">
-          {/* Left: Content */}
-          <motion.div 
-            style={{ opacity: heroOpacity, y: heroY }}
-            className="lg:col-span-3 pr-0 lg:pr-12"
-          >
-            <motion.h1 
-              initial={enterFrom({ opacity: 0, y: 30 })}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.1 }}
-              className="text-[clamp(54px,8vw,96px)] leading-[0.9] font-bold mb-10 text-ink"
-            >
-              {/* Eyebrow sits inside the h1 so the main heading names the service and country */}
-              <span className="flex items-center space-x-4 mb-8 font-body leading-normal">
-                <span className="w-8 h-[1px] bg-gold" />
-                <span className="text-[11px] uppercase tracking-[0.4em] font-bold text-gold">Waterproofing in Lebanon · Since 1971</span>
-              </span>
-              Five Decades.<br />
-              <span className="italic-accent font-medium text-blue">Still dry.</span>
-            </motion.h1>
-
-            <motion.p 
-              initial={enterFrom({ opacity: 0, y: 20 })}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.3 }}
-              className="text-ink-soft text-lg max-w-lg mb-12 leading-relaxed"
-            >
-              Professional waterproofing consultancy and application for Lebanon's most complex structures. We engineer and seal structural envelopes against ground-water and climate.
-            </motion.p>
-
-            <motion.div 
-              initial={enterFrom({ opacity: 0 })}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.5 }}
-              className="flex items-start space-x-12"
-            >
-              <div className="flex flex-col">
-                <span className="font-display text-4xl font-bold text-ink">1971</span>
-                <span className="text-[10px] uppercase tracking-widest text-ink-faint font-bold mt-1">Foundation Year</span>
-              </div>
-              <div className="flex flex-col">
-                <span className="font-display text-4xl font-bold text-ink">{projectCount}+</span>
-                <span className="text-[10px] uppercase tracking-widest text-ink-faint font-bold mt-1">Certified Works</span>
-              </div>
-              <div className="flex flex-col">
-                <span className="font-display text-4xl font-bold text-blue">100%</span>
-                <span className="text-[10px] uppercase tracking-widest text-ink-faint font-bold mt-1">Dry Record</span>
-              </div>
-            </motion.div>
-          </motion.div>
-
-          {/* Right: Architectural Blueprint Specification Panel (No Images) */}
-          <motion.div 
-            initial={enterFrom({ opacity: 0, scale: 0.95 })}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1, ease: "easeOut" }}
-            className="lg:col-span-2 relative py-12 flex items-center justify-center lg:justify-end"
-          >
-            {/* Spec Panel box */}
-            <div className="w-full bg-paper border-2 border-blue p-8 md:p-10 rounded-sm shadow-xl relative z-10 font-mono text-xs text-ink-soft bg-paper-2">
-              <div className="flex justify-between items-start border-b border-blue/20 pb-6 mb-6">
-                <div>
-                  <h3 className="font-display font-bold text-md text-ink tracking-tight mb-1 uppercase">Kassem Mansour Co.</h3>
-                  <p className="text-[9px] uppercase text-ink-faint tracking-widest">Office of Waterproofing Design</p>
-                </div>
-                <div className="text-right">
-                  <span className="px-2 py-0.5 border border-gold text-gold font-bold text-[8px] tracking-widest uppercase rounded-sm">SPEC-4271</span>
-                </div>
-              </div>
-
-              <div className="space-y-4 mb-8">
-                <div className="flex justify-between py-1.5 border-b border-blue-soft/20">
-                  <span className="text-ink-faint">SYSTEM STANDARDS</span>
-                  <span className="text-ink font-bold">BS 8102:2009 / ASTM</span>
-                </div>
-                <div className="flex justify-between py-1.5 border-b border-blue-soft/20">
-                  <span className="text-ink-faint">MATERIAL SCHEMATIC</span>
-                  <span className="text-ink font-bold">Polymeric Cold-Fluid, Bituminous SBS</span>
-                </div>
-                <div className="flex justify-between py-1.5 border-b border-blue-soft/20">
-                  <span className="text-ink-faint">DOCUMENTATION LOG</span>
-                  <span className="text-ink font-bold font-sans">kmc_projects.csv</span>
-                </div>
-                <div className="flex justify-between py-1.5 border-b border-blue-soft/20">
-                  <span className="text-ink-faint">INDEX RANGE</span>
-                  <span className="text-ink font-bold">1971 — Present</span>
-                </div>
-                <div className="flex justify-between py-1.5 border-b border-blue-soft/20">
-                  <span className="text-ink-faint">MAPPED WATER ENVELOPE</span>
-                  <span className="text-blue font-bold">{totalArea.toLocaleString("en-US")} m²</span>
-                </div>
-              </div>
-
-              <div className="bg-paper p-4 border border-blue-soft rounded-sm mb-6">
-                <p className="text-[10px] uppercase font-bold text-gold-soft mb-1 tracking-widest">LANDMARK SPECIFICATIONS</p>
-                <p className="font-sans text-xs text-ink leading-relaxed font-semibold">
-                  AUBMC Clinical Center Basement Sealing · Palace of Justice Subterranean Remediations · Starco Towers Joint System Sealing
-                </p>
-              </div>
-
-              <div className="flex items-center gap-3 text-[10px] text-ink-faint uppercase font-bold tracking-widest pt-2">
-                <CheckCircle2 className="w-4 h-4 text-green-700 shrink-0" />
-                <span>Certified Engineering Registry Online</span>
-              </div>
-            </div>
-
-            {/* Circular Since Accent */}
-            <motion.div 
-              animate={{ rotate: 360 }}
-              transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
-              className="absolute -bottom-6 -left-12 w-40 h-40 border border-blue-soft rounded-full flex items-center justify-center z-20 bg-paper/90 backdrop-blur-sm shadow-md"
-            >
-              <div className="text-center">
-                <div className="font-display text-[10px] italic text-gold">Since</div>
-                <div className="font-display text-xl font-bold text-ink">1971</div>
-              </div>
-            </motion.div>
-          </motion.div>
-        </div>
-
-        {/* Scroll Cue */}
-        <motion.div 
-          initial={enterFrom({ opacity: 0 })}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1, duration: 1 }}
-          className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
-        >
-          <div className="flex items-center space-x-2">
-            <span className="w-2 h-2 rounded-full bg-blue" />
-            <span className="text-[10px] font-bold uppercase tracking-widest text-ink">Scroll to explore</span>
-          </div>
-        </motion.div>
-
-        {/* Subtle Background Pattern */}
-        <div className="absolute inset-0 z-0 opacity-[0.03] pointer-events-none">
-          <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse">
-                <path d="M 100 0 L 0 0 0 100" fill="none" stroke="currentColor" strokeWidth="1"/>
-              </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#grid)" />
-          </svg>
-        </div>
-      </section>
+    // -mt-24 cancels the header offset on <main>, so the hero photograph starts at the very top of the page.
+    <div className="overflow-hidden -mt-24">
+      {/* 1. HERO: full-width photograph, see HomeHero.tsx */}
+      <HomeHero projectCount={projectCount} />
 
       {/* 2. PRACTICE INTRO */}
       <section className="py-32 bg-paper border-t border-blue-mist">

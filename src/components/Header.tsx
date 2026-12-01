@@ -28,9 +28,16 @@ export default function Header() {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
     };
+    // Read the position once on arrival too: a page reloaded part-way down
+    // must not show the top-of-page header.
+    handleScroll();
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  // The Home hero is a dark photograph that runs up behind the header, so until
+  // the visitor scrolls the logo and links switch to light-on-dark.
+  const onHero = location.pathname === "/" && !isScrolled;
 
   useEffect(() => {
     setIsMobileMenuOpen(false);
@@ -58,20 +65,23 @@ export default function Header() {
             fetchPriority="high"
             className={cn(
               "transition-all duration-500 w-auto object-contain",
-              isScrolled ? "h-12 md:h-16" : "h-20 md:h-28 drop-shadow-[0_2px_10px_rgba(31,42,51,0.1)]"
+              isScrolled ? "h-12 md:h-16" : "h-20 md:h-28 drop-shadow-[0_2px_10px_rgba(31,42,51,0.1)]",
+              onHero && "brightness-0 invert"
             )} 
           />
         </Link>
 
-        {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-8">
+        {/* Desktop Nav. From lg up: between md and lg the links and the logo do not fit side by side. */}
+        <nav className="hidden lg:flex items-center gap-8">
           {navLinks.map((link) => (
             <Link
               key={link.path}
               to={link.path}
               className={cn(
-                "text-xs font-bold uppercase tracking-[0.2em] transition-colors hover:text-blue",
-                location.pathname === link.path ? "text-blue" : "text-ink-soft"
+                "text-xs font-bold uppercase tracking-[0.2em] transition-colors",
+                onHero
+                  ? "text-paper/90 hover:text-white"
+                  : cn("hover:text-blue", location.pathname === link.path ? "text-blue" : "text-ink-soft")
               )}
             >
               {link.name}
@@ -87,7 +97,7 @@ export default function Header() {
 
         {/* Mobile Toggle */}
         <button
-          className="md:hidden text-ink"
+          className={cn("lg:hidden", onHero ? "text-paper" : "text-ink")}
           aria-label="Open menu"
           onClick={() => setIsMobileMenuOpen(true)}
         >

@@ -19,7 +19,7 @@ const ssrDir = path.join(root, 'dist-ssr');
 const HEAD_BLOCK = /<!--seo:start-->[\s\S]*?<!--seo:end-->/;
 const ROOT_DIV = '<div id="root"></div>';
 
-const {render, ROUTES, NOT_FOUND, getSeo, renderHeadTags, absoluteUrl} = await import(
+const {render, ROUTES, NOT_FOUND, getSeo, renderHeadTags, absoluteUrl, heroPreloadTags} = await import(
   pathToFileURL(path.join(ssrDir, 'entry-server.js')).href
 );
 
@@ -72,7 +72,14 @@ for (const route of pages) {
   }
 
   const html = template
-    .replace(HEAD_BLOCK, () => [renderHeadTags(getSeo(route.path)), ...preloadTags(route.path)].join('\n    '))
+    .replace(HEAD_BLOCK, () =>
+      [
+        renderHeadTags(getSeo(route.path)),
+        // Home opens on a full-width photograph: fetch it straight away.
+        ...(route.path === '/' ? heroPreloadTags() : []),
+        ...preloadTags(route.path),
+      ].join('\n    '),
+    )
     .replace(ROOT_DIV, () => `<div id="root">${appHtml}</div>`);
 
   const file = fileFor(route.path);
