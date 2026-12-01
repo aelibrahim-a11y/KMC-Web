@@ -121,7 +121,7 @@ export default function Services() {
                    </div>
                    
                    <div className="w-full md:w-1/2 text-center md:text-left">
-                     <span className="font-display text-6xl text-blue/10 mb-4 block md:hidden">{m.num}</span>
+                     <span aria-hidden="true" className="font-display text-6xl text-blue/10 mb-4 block md:hidden">{m.num}</span>
                      <h3 className="text-2xl font-bold uppercase tracking-widest text-ink mb-6">{m.title}</h3>
                      <p className="text-ink-soft text-lg leading-relaxed">{m.desc}</p>
                    </div>
