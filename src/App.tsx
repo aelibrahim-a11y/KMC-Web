@@ -20,6 +20,10 @@ const Work = lazy(() => import("./pages/Work"));
 const Services = lazy(() => import("./pages/Services"));
 const Sectors = lazy(() => import("./pages/Sectors"));
 const Contact = lazy(() => import("./pages/Contact"));
+const ServicePage = lazy(() => import("./pages/ServicePage"));
+const CaseStudy = lazy(() => import("./pages/CaseStudy"));
+const ArHome = lazy(() => import("./pages/ArHome"));
+const ArContact = lazy(() => import("./pages/ArContact"));
 const Legal = lazy(() => import("./pages/Legal"));
 const Privacy = lazy(() => import("./pages/Privacy"));
 const NotFound = lazy(() => import("./pages/NotFound"));
@@ -82,6 +86,15 @@ export default function App() {
                 <Route path="/services" element={<Services />} />
                 <Route path="/sectors" element={<Sectors />} />
                 <Route path="/contact" element={<Contact />} />
+                <Route path="/roof-waterproofing" element={<ServicePage />} />
+                <Route path="/basement-waterproofing" element={<ServicePage />} />
+                <Route path="/leak-detection" element={<ServicePage />} />
+                <Route path="/projects/:slug" element={<CaseStudy />} />
+                <Route path="/ar" element={<ArHome />} />
+                <Route path="/ar/roof-waterproofing" element={<ServicePage />} />
+                <Route path="/ar/damp-treatment" element={<ServicePage />} />
+                <Route path="/ar/leak-detection" element={<ServicePage />} />
+                <Route path="/ar/contact" element={<ArContact />} />
                 <Route path="/legal" element={<Legal />} />
                 <Route path="/privacy" element={<Privacy />} />
                 <Route path="*" element={<NotFound />} />

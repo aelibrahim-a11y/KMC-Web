@@ -3,7 +3,7 @@
  * on the site are stated here: no ratings, opening hours or street address.
  */
 import { SITE, absoluteUrl } from "./site";
-import { ROUTES, type RouteSeo } from "./routes";
+import { ROUTES, langOf, publicPath, type RouteSeo } from "./routes";
 
 const ORG_ID = `${SITE.url}/#organization`;
 const WEBSITE_ID = `${SITE.url}/#website`;
@@ -76,18 +76,21 @@ const website = () => ({
   url: absoluteUrl("/"),
   name: SITE.name,
   alternateName: SITE.shortName,
-  inLanguage: SITE.language,
+  inLanguage: [SITE.language, "ar"],
   publisher: { "@id": ORG_ID },
 });
 
-const breadcrumb = (route: RouteSeo) => ({
-  "@type": "BreadcrumbList",
-  "@id": `${absoluteUrl(route.path)}#breadcrumb`,
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
-    { "@type": "ListItem", position: 2, name: route.label, item: absoluteUrl(route.path) },
-  ],
-});
+const breadcrumb = (route: RouteSeo) => {
+  const home = langOf(route) === "ar" ? { name: "الرئيسية", item: absoluteUrl("/ar/") } : { name: "Home", item: absoluteUrl("/") };
+  const trail = [home];
+  if (route.parent) trail.push({ name: route.parent.label, item: absoluteUrl(route.parent.path) });
+  trail.push({ name: route.label, item: absoluteUrl(publicPath(route)) });
+  return {
+    "@type": "BreadcrumbList",
+    "@id": `${absoluteUrl(publicPath(route))}#breadcrumb`,
+    itemListElement: trail.map((t, i) => ({ "@type": "ListItem", position: i + 1, ...t })),
+  };
+};
 
 /** The three service groups published on /services. */
 const SERVICE_GROUPS = [
@@ -125,8 +128,8 @@ export function buildJsonLd(route: RouteSeo): Record<string, unknown> | null {
   const isKnown = ROUTES.includes(route);
   if (!isKnown) return null;
 
-  const pageUrl = absoluteUrl(route.path);
-  const isHome = route.path === "/";
+  const pageUrl = absoluteUrl(publicPath(route));
+  const isHome = route.path === "/" || route.path === "/ar";
 
   const page: Record<string, unknown> = {
     "@type": route.schemaType,
@@ -134,7 +137,7 @@ export function buildJsonLd(route: RouteSeo): Record<string, unknown> | null {
     url: pageUrl,
     name: route.title,
     description: route.description,
-    inLanguage: SITE.language,
+    inLanguage: langOf(route),
     isPartOf: { "@id": WEBSITE_ID },
     about: { "@id": ORG_ID },
     primaryImageOfPage: { "@type": "ImageObject", url: absoluteUrl(SITE.ogImage) },
