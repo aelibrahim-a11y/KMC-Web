@@ -31,12 +31,13 @@ async function startServer() {
     const distPath = path.resolve(__dirname, "dist");
     
     console.log(`Serving static files from: ${distPath}`);
-    app.use(express.static(distPath));
+    // Each route is a prerendered file (about.html, work.html, ...), so
+    // "/about" is resolved to "about.html" by the `extensions` option.
+    app.use(express.static(distPath, { extensions: ["html"], redirect: false }));
     
-    // SPA Fallback: send index.html for any unknown routes
-    app.get("*", (req, res) => {
-      console.log(`SPA fallback: ${req.url} -> index.html`);
-      res.sendFile(path.join(distPath, "index.html"));
+    // Anything else is a real 404, served with the prerendered not-found page.
+    app.use((req, res) => {
+      res.status(404).sendFile(path.join(distPath, "404.html"));
     });
   }
 

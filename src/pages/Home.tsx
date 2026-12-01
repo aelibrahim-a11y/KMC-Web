@@ -4,38 +4,40 @@ import { Link } from "react-router-dom";
 import { cn } from "@/src/lib/utils";
 import { ChevronDown, ArrowRight, Shield, Award, Landmark, HardHat, FileText, CheckCircle2 } from "lucide-react";
 import { parseProjectsCSV, computeProjectStats } from "@/src/utils/projectParser";
+import { BUNDLED_PROJECTS, BUNDLED_STATS } from "@/src/data/projects";
 
 // --- Components ---
 
 const AnimatedCounter = ({ value, target, suffix = "" }: { value: number; target: number; suffix?: string }) => {
-  const [count, setCount] = useState(0);
+  // Starts at the real value so the prerendered HTML carries the number, not "0".
+  const [count, setCount] = useState(target);
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true });
 
   useEffect(() => {
-    if (isInView) {
-      let start = 0;
-      const duration = 2000;
-      const startTime = performance.now();
-
-      const animate = (currentTime: number) => {
-        const elapsed = currentTime - startTime;
-        const progress = Math.min(elapsed / duration, 1);
-        const currentCount = Math.floor(progress * target);
-        setCount(currentCount);
-
-        if (progress < 1) {
-          requestAnimationFrame(animate);
-        }
-      };
-      requestAnimationFrame(animate);
+    // Until the counter scrolls into view it simply shows the current target.
+    if (!isInView) {
+      setCount(target);
+      return;
     }
+
+    const duration = 2000;
+    const startTime = performance.now();
+    let frame = 0;
+
+    const animate = (currentTime: number) => {
+      const progress = Math.min((currentTime - startTime) / duration, 1);
+      setCount(Math.floor(progress * target));
+      if (progress < 1) frame = requestAnimationFrame(animate);
+    };
+    frame = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(frame);
   }, [isInView, target]);
 
   return (
     <div ref={ref} className="text-center w-full">
       <div className="font-display text-3xl sm:text-4xl md:text-5xl text-blue mb-2 font-bold select-none whitespace-nowrap flex items-baseline justify-center gap-1">
-        <span>{count.toLocaleString()}</span>
+        <span>{count.toLocaleString("en-US")}</span>
         {suffix && (
           <span className="text-lg sm:text-xl md:text-2xl font-semibold text-blue/85">
             {suffix.trim()}
@@ -81,8 +83,8 @@ const methodologySteps = [
 
 export default function Home() {
   const heroRef = useRef(null);
-  const [projectCount, setProjectCount] = useState(85);
-  const [totalArea, setTotalArea] = useState(103000);
+  const [projectCount, setProjectCount] = useState(BUNDLED_PROJECTS.length || 85);
+  const [totalArea, setTotalArea] = useState(BUNDLED_STATS.totalArea || 103000);
   const { scrollYProgress } = useScroll({
     target: heroRef,
     offset: ["start start", "end start"]
@@ -92,7 +94,8 @@ export default function Home() {
   const heroY = useTransform(scrollYProgress, [0, 0.5], [0, -50]);
 
   useEffect(() => {
-    // Sync CSV statistics dynamically for home page too
+    // The figures above come from the CSV bundled at build time. This refresh
+    // picks up a newer kmc_projects.csv uploaded to the server without a rebuild.
     fetch("/kmc_projects.csv")
       .then((res) => {
         if (res.ok) return res.text();
@@ -124,21 +127,17 @@ export default function Home() {
             style={{ opacity: heroOpacity, y: heroY }}
             className="lg:col-span-3 pr-0 lg:pr-12"
           >
-            <motion.div 
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              className="flex items-center space-x-4 mb-8"
-            >
-              <div className="w-8 h-[1px] bg-gold" />
-              <span className="text-[11px] uppercase tracking-[0.4em] font-bold text-gold">A Monograph · Since 1971</span>
-            </motion.div>
-            
             <motion.h1 
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 0.1 }}
               className="text-[clamp(54px,8vw,96px)] leading-[0.9] font-bold mb-10 text-ink"
             >
+              {/* Eyebrow sits inside the h1 so the main heading names the service and country */}
+              <span className="flex items-center space-x-4 mb-8 font-body leading-normal">
+                <span className="w-8 h-[1px] bg-gold" />
+                <span className="text-[11px] uppercase tracking-[0.4em] font-bold text-gold">Waterproofing in Lebanon · Since 1971</span>
+              </span>
               Five Decades.<br />
               <span className="italic-accent font-medium text-blue">Still dry.</span>
             </motion.h1>
@@ -211,7 +210,7 @@ export default function Home() {
                 </div>
                 <div className="flex justify-between py-1.5 border-b border-blue-soft/20">
                   <span className="text-ink-faint">MAPPED WATER ENVELOPE</span>
-                  <span className="text-blue font-bold">{totalArea.toLocaleString()} m²</span>
+                  <span className="text-blue font-bold">{totalArea.toLocaleString("en-US")} m²</span>
                 </div>
               </div>
 
@@ -429,7 +428,11 @@ export default function Home() {
           <div className="lg:col-span-5 relative aspect-[3/4] overflow-hidden rounded-sm group shadow-xl">
             <img 
               src="/founder.webp" 
-              alt="Eng. Kassem Mansour"
+              alt="Eng. Kassem Mansour, founder of Kassem Mansour Co. waterproofing consultancy"
+              width={1536}
+              height={2048}
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700"
               referrerPolicy="no-referrer"
             />
@@ -485,7 +488,7 @@ export default function Home() {
 
         {/* Global KMC Monogram Background */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 -z-0 pointer-events-none select-none opacity-[0.02]">
-          <img src="/favicon.webp" alt="" className="w-[60vw] h-auto object-contain grayscale" />
+          <img src="/favicon.webp" alt="" width={2048} height={2048} loading="lazy" decoding="async" className="w-[60vw] h-auto object-contain grayscale" />
         </div>
       </section>
     </div>

@@ -576,7 +576,7 @@ export default function LebanonMap({ projects }: LebanonMapProps) {
                   Total Insulated Area
                 </span>
                 <span className="font-mono text-xl sm:text-2xl font-bold text-blue">
-                  {activeRegion.totalArea > 0 ? `${activeRegion.totalArea.toLocaleString()} m²` : "1,500+ m²"}
+                  {activeRegion.totalArea > 0 ? `${activeRegion.totalArea.toLocaleString("en-US")} m²` : "1,500+ m²"}
                 </span>
               </div>
             </div>

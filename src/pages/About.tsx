@@ -27,7 +27,10 @@ export default function About() {
           <div className="aspect-video relative overflow-hidden rounded-sm mb-32 shadow-2xl">
             <img 
               src="/founder.webp" 
-              alt="Eng. Kassem Mansour" 
+              alt="Eng. Kassem Mansour, founder and senior architect of Kassem Mansour Co." 
+              width={1536}
+              height={2048}
+              decoding="async"
               className="w-full h-full object-cover grayscale brightness-50"
               referrerPolicy="no-referrer"
             />

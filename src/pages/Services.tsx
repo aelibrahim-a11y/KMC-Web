@@ -70,8 +70,10 @@ export default function Services() {
       {/* Hero */}
       <section className="pt-24 pb-32">
         <div className="container-custom">
-          <span className="eyebrow mb-8">Capabilities</span>
-          <h1 className="text-6xl md:text-8xl text-ink mb-24 max-w-5xl">A specialist scope,<br /> <span className="italic-accent">end to end.</span></h1>
+          <h1 className="text-6xl md:text-8xl text-ink mb-24 max-w-5xl">
+            <span className="eyebrow mb-8 font-body leading-normal">Waterproofing Services</span>
+            A specialist scope,<br /> <span className="italic-accent">end to end.</span>
+          </h1>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {services.map((s, i) => (

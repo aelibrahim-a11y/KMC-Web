@@ -3,9 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>KMC | Kassem Mansour Co. | Waterproofing Solutions</title>
-    <meta name="description" content="Premium architectural waterproofing consultancy founded in 1971 by Eng. Kassem Mansour. Lebanese engineering heritage for institutional, healthcare, and banking infrastructure." />
-    
+    <meta name="theme-color" content="#FAF7F0" />
+
+    <!-- Page-specific SEO tags. The build replaces this block for every page
+         (scripts/prerender.mjs); edit titles and descriptions in src/seo/routes.ts. -->
+    <!--seo:start-->
+    <title>Waterproofing Company in Lebanon Since 1971 | KMC</title>
+    <meta name="description" content="KMC is an architect-led waterproofing consultancy and contractor in Beirut, protecting Lebanon's hospitals, banks and public buildings since 1971." />
+    <!--seo:end-->
+
     <!-- Preconnect to Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,17 +20,20 @@
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Manrope:wght@200..800&display=swap" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Manrope:wght@200..800&display=swap" />
 
-    <!-- Open Graph -->
-    <meta property="og:title" content="KMC | Kassem Mansour Co." />
-    <meta property="og:description" content="Waterproofing Solutions — Architect-led waterproofing consultancy in Lebanon since 1971." />
-    <meta property="og:type" content="website" />
-    
-    <!-- Favicon -->
+    <!-- Icons -->
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
     <link rel="icon" type="image/webp" href="/favicon.webp" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Entrance animations start hidden; without JavaScript, show the content. -->
+    <noscript>
+      <style>
+        [style*="opacity:0"] { opacity: 1 !important; transform: none !important; }
+      </style>
+    </noscript>
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-

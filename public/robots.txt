@@ -1,0 +1,5 @@
+# Kassem Mansour Co. — https://www.kmc-lb.com
+User-agent: *
+Allow: /
+
+Sitemap: https://www.kmc-lb.com/sitemap.xml
