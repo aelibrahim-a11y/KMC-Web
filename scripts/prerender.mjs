@@ -60,6 +60,16 @@ const pages = [...ROUTES, NOT_FOUND];
 for (const route of pages) {
   const appHtml = await render(route.path);
   if (!/<h1[\s>]/.test(appHtml)) throw new Error(`${route.path}: rendered page has no <h1>`);
+  // The content must be in place, not deferred behind a loading placeholder
+  // (see progressiveChunkSize in src/entry-server.tsx).
+  for (const [marker, what] of [
+    ['<template id="B:', 'a pending Suspense placeholder'],
+    ['<div hidden id="S:', 'content parked in a hidden segment'],
+    ['<!--$?-->', 'an unresolved Suspense boundary'],
+    ['$RC(', 'a script that swaps content in after load'],
+  ]) {
+    if (appHtml.includes(marker)) throw new Error(`${route.path}: prerendered HTML contains ${what}`);
+  }
 
   const html = template
     .replace(HEAD_BLOCK, () => [renderHeadTags(getSeo(route.path)), ...preloadTags(route.path)].join('\n    '))
