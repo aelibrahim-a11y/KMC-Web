@@ -2,6 +2,7 @@ import { motion, useScroll, useTransform, useInView } from "motion/react";
 import { useRef, useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { cn } from "@/src/lib/utils";
+import { enterFrom } from "@/src/lib/firstLoad";
 import { ChevronDown, ArrowRight, Shield, Award, Landmark, HardHat, FileText, CheckCircle2 } from "lucide-react";
 import { parseProjectsCSV, computeProjectStats } from "@/src/utils/projectParser";
 import { BUNDLED_PROJECTS, BUNDLED_STATS } from "@/src/data/projects";
@@ -128,7 +129,7 @@ export default function Home() {
             className="lg:col-span-3 pr-0 lg:pr-12"
           >
             <motion.h1 
-              initial={{ opacity: 0, y: 30 }}
+              initial={enterFrom({ opacity: 0, y: 30 })}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 0.1 }}
               className="text-[clamp(54px,8vw,96px)] leading-[0.9] font-bold mb-10 text-ink"
@@ -143,7 +144,7 @@ export default function Home() {
             </motion.h1>
 
             <motion.p 
-              initial={{ opacity: 0, y: 20 }}
+              initial={enterFrom({ opacity: 0, y: 20 })}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.3 }}
               className="text-ink-soft text-lg max-w-lg mb-12 leading-relaxed"
@@ -152,7 +153,7 @@ export default function Home() {
             </motion.p>
 
             <motion.div 
-              initial={{ opacity: 0 }}
+              initial={enterFrom({ opacity: 0 })}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.5 }}
               className="flex items-start space-x-12"
@@ -174,7 +175,7 @@ export default function Home() {
 
           {/* Right: Architectural Blueprint Specification Panel (No Images) */}
           <motion.div 
-            initial={{ opacity: 0, scale: 0.95 }}
+            initial={enterFrom({ opacity: 0, scale: 0.95 })}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, ease: "easeOut" }}
             className="lg:col-span-2 relative py-12 flex items-center justify-center lg:justify-end"
@@ -243,7 +244,7 @@ export default function Home() {
 
         {/* Scroll Cue */}
         <motion.div 
-          initial={{ opacity: 0 }}
+          initial={enterFrom({ opacity: 0 })}
           animate={{ opacity: 1 }}
           transition={{ delay: 1, duration: 1 }}
           className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"

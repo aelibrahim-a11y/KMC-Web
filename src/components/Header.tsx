@@ -51,10 +51,11 @@ export default function Header() {
       <div className="container-custom flex items-center justify-between">
         <Link to="/" className="flex items-center group">
           <img 
-            src="/logo_full.webp" 
+            src="/logo-header.webp" 
             alt="KMC | Kassem Mansour Co. waterproofing" 
-            width={1908}
-            height={707}
+            width={640}
+            height={237}
+            fetchPriority="high"
             className={cn(
               "transition-all duration-500 w-auto object-contain",
               isScrolled ? "h-12 md:h-16" : "h-20 md:h-28 drop-shadow-[0_2px_10px_rgba(31,42,51,0.1)]"
@@ -105,7 +106,7 @@ export default function Header() {
             className="fixed inset-0 z-[200] bg-paper flex flex-col p-8"
           >
             <div className="flex justify-between items-center mb-16">
-              <img src="/logo_full.webp" alt="KMC" width={1908} height={707} className="h-16 w-auto" />
+              <img src="/logo-header.webp" alt="KMC" width={640} height={237} className="h-16 w-auto" />
               <button onClick={() => setIsMobileMenuOpen(false)} aria-label="Close menu" className="text-ink">
                 <X size={32} />
               </button>

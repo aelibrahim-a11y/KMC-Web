@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import { enterFrom } from "@/src/lib/firstLoad";
 
 const sectors = [
   { id: "01", name: "Healthcare", desc: "Zero-tolerance waterproofing for operating theaters, labs, and subterranean radiotherapy suites where moisture impacts life-saving precision." },
@@ -15,7 +16,7 @@ const sectors = [
 export default function Sectors() {
   return (
     <motion.div 
-      initial={{ opacity: 0 }}
+      initial={enterFrom({ opacity: 0 })}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       className="bg-paper min-h-screen"
@@ -31,7 +32,7 @@ export default function Sectors() {
             {sectors.map((sector, i) => (
               <motion.div
                 key={sector.id}
-                initial={{ opacity: 0, y: 20 }}
+                initial={enterFrom({ opacity: 0, y: 20 })}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.1 }}
                 whileHover={{ y: -10 }}
