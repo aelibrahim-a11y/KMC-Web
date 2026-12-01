@@ -1,8 +1,9 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { ArrowRight, ArrowLeft, Check, Send } from "lucide-react";
+import { ArrowRight, ArrowLeft, Check, Mail, MessageCircle } from "lucide-react";
 import { cn } from "@/src/lib/utils";
 import { Link } from "react-router-dom";
+import { sendEnquiry, type EnquiryMessage, type SendChannel } from "@/src/lib/enquiry";
 
 type Step = 1 | 2 | 3 | 4 | 5 | 6; // 6 is success state
 
@@ -19,6 +20,7 @@ interface FormData {
 
 export default function Contact() {
   const [step, setStep] = useState<Step>(1);
+  const [sentVia, setSentVia] = useState<SendChannel | null>(null);
   const [formData, setFormData] = useState<FormData>({
     projectType: "",
     sector: "",
@@ -43,7 +45,7 @@ export default function Contact() {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = () => {
+  const buildMessage = (): EnquiryMessage => {
     const subject = `KMC Enquiry — ${formData.projectType} — ${formData.name}`;
     const body = `Project type: ${formData.projectType}
 Sector: ${formData.sector}
@@ -59,8 +61,13 @@ ${formData.details || "None provided"}
 
 — Sent via kmc-lb.com`;
 
-    const mailtoLink = `mailto:contact@kmc-lb.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    window.location.href = mailtoLink;
+    return { subject, body };
+  };
+
+  // The visitor chooses where the prepared enquiry opens: their email app or WhatsApp.
+  const handleSubmit = (channel: SendChannel) => {
+    sendEnquiry(channel, buildMessage());
+    setSentVia(channel);
     setStep(6);
   };
 
@@ -301,15 +308,24 @@ ${formData.details || "None provided"}
                   placeholder="Location, estimated scale, or specific leak symptoms..."
                 />
               </div>
-              <div className="flex justify-between items-center pt-8">
-                <button onClick={prevStep} className="text-xs uppercase tracking-widest text-ink-faint flex items-center gap-2">
+              <div className="pt-8">
+                <span className="block text-[10px] font-bold uppercase tracking-widest text-ink-faint mb-4">Send to Eng. Kassem by</span>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <button
+                    onClick={() => handleSubmit("email")}
+                    className="px-6 py-5 bg-gold text-white text-xs font-bold uppercase tracking-[0.2em] rounded-sm flex items-center justify-center gap-3 hover:bg-gold/90 transition-all shadow-xl"
+                  >
+                    <Mail size={15} /> Email
+                  </button>
+                  <button
+                    onClick={() => handleSubmit("whatsapp")}
+                    className="px-6 py-5 bg-blue text-white text-xs font-bold uppercase tracking-[0.2em] rounded-sm flex items-center justify-center gap-3 hover:bg-blue-deep transition-all shadow-xl"
+                  >
+                    <MessageCircle size={15} /> WhatsApp
+                  </button>
+                </div>
+                <button onClick={prevStep} className="text-xs uppercase tracking-widest text-ink-faint flex items-center gap-2 mt-8">
                   <ArrowLeft size={14} /> Back
-                </button>
-                <button 
-                  onClick={handleSubmit}
-                  className="px-12 py-5 bg-gold text-white text-xs font-bold uppercase tracking-[0.2em] rounded-sm flex items-center gap-3 hover:bg-gold/90 transition-all shadow-xl"
-                >
-                  Send to Eng. Kassem <Send size={14} />
                 </button>
               </div>
             </motion.div>
@@ -327,7 +343,16 @@ ${formData.details || "None provided"}
               </div>
               <h2 className="text-4xl text-ink leading-tight">Thank you.</h2>
               <p className="text-ink-soft leading-relaxed max-w-sm mx-auto">
-                Your email client should now be open with your enquiry prepared. Eng. Kassem reads every message personally — typically within two working days.
+                {sentVia === "whatsapp"
+                  ? "WhatsApp should now be open with your enquiry prepared. Press send there to deliver it."
+                  : "Your email client should now be open with your enquiry prepared. Press send there to deliver it."}
+                {" "}Eng. Kassem reads every message personally — typically within two working days.
+              </p>
+              <p className="text-xs text-ink-faint">
+                Nothing opened?{" "}
+                <button onClick={() => handleSubmit("email")} className="font-bold text-blue hover:text-blue-deep underline underline-offset-2">Send by email</button>
+                {" "}or{" "}
+                <button onClick={() => handleSubmit("whatsapp")} className="font-bold text-blue hover:text-blue-deep underline underline-offset-2">send by WhatsApp</button>.
               </p>
               <Link 
                 to="/" 

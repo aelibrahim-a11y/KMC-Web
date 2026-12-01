@@ -15,9 +15,11 @@ import {
   Waves,
   MapPin,
   ClipboardCheck,
-  Send
+  Mail,
+  MessageCircle
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import { sendEnquiry, type SendChannel } from "@/src/lib/enquiry";
 
 interface Question {
   id: string;
@@ -156,7 +158,7 @@ export default function ForensicDiagnostic() {
   const [showResult, setShowResult] = useState<boolean>(false);
   const [userData, setUserData] = useState({ name: "", email: "", phone: "", locationNotes: "" });
   const [showContactForm, setShowContactForm] = useState<boolean>(false);
-  const [emailed, setEmailed] = useState<boolean>(false);
+  const [sentVia, setSentVia] = useState<SendChannel | null>(null);
 
   const totalSteps = DIAGNOSTIC_QUESTIONS.length;
 
@@ -182,7 +184,7 @@ export default function ForensicDiagnostic() {
     setCurrentStep(0);
     setShowResult(false);
     setShowContactForm(false);
-    setEmailed(false);
+    setSentVia(null);
   };
 
   const evaluateDiagnostic = (): DiagnosticResult => {
@@ -282,14 +284,15 @@ export default function ForensicDiagnostic() {
 
   const result = evaluateDiagnostic();
 
-  const handleExportToGmail = () => {
+  // The visitor chooses where the prepared diagnostic opens: their email app or WhatsApp.
+  const handleExport = (channel: SendChannel) => {
     const subject = `KMC Forensic Enquiry — ${result.interventionType} — ${userData.name || "Request"}`;
     const answersText = Object.entries(answers).map(([qKey, val]) => `• ${qKey.toUpperCase()}: ${val}`).join("\n");
     const body = `KMC Forensic Waterproofing Enquiry
     
 CLIENT METADATA:
 Name: ${userData.name}
-Email: ${userData.email}
+Email: ${userData.email || "N/A"}
 Phone: ${userData.phone || "N/A"}
 Local Location Notes: ${userData.locationNotes || "N/A"}
 
@@ -309,9 +312,8 @@ ${result.recommendedSikaTiles}
 
 — Generated via Kassem Mansour Co. Forensic Diagnostic Engine`;
 
-    const mailtoLink = `mailto:contact@kmc-lb.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    window.location.href = mailtoLink;
-    setEmailed(true);
+    sendEnquiry(channel, { subject, body });
+    setSentVia(channel);
   };
 
   return (
@@ -618,14 +620,30 @@ ${result.recommendedSikaTiles}
                         />
                       </div>
 
-                      <button
-                        onClick={handleExportToGmail}
-                        disabled={!userData.name || !userData.email}
-                        className="w-full py-3 bg-gold text-white text-xs font-bold uppercase tracking-widest rounded-sm hover:bg-gold/90 transition-all flex items-center justify-center gap-2 shadow-md disabled:opacity-40 disabled:cursor-not-allowed"
-                      >
-                        <Send className="w-3.5 h-3.5" /> 
-                        {emailed ? "Email Opened" : "Transmit Assembly Spec"}
-                      </button>
+                      <div>
+                        <span className="block text-[9px] font-mono text-ink-faint font-bold uppercase tracking-widest mb-2">
+                          Transmit Assembly Spec by
+                        </span>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                          <button
+                            onClick={() => handleExport("email")}
+                            disabled={!userData.name || !userData.email}
+                            className="w-full py-3 bg-gold text-white text-xs font-bold uppercase tracking-widest rounded-sm hover:bg-gold/90 transition-all flex items-center justify-center gap-2 shadow-md disabled:opacity-40 disabled:cursor-not-allowed"
+                          >
+                            <Mail className="w-3.5 h-3.5" />
+                            {sentVia === "email" ? "Email Opened" : "Email"}
+                          </button>
+                          {/* WhatsApp identifies the sender by number, so only the name is required here */}
+                          <button
+                            onClick={() => handleExport("whatsapp")}
+                            disabled={!userData.name}
+                            className="w-full py-3 bg-blue text-white text-xs font-bold uppercase tracking-widest rounded-sm hover:bg-blue-deep transition-all flex items-center justify-center gap-2 shadow-md shadow-blue/10 disabled:opacity-40 disabled:cursor-not-allowed"
+                          >
+                            <MessageCircle className="w-3.5 h-3.5" />
+                            {sentVia === "whatsapp" ? "WhatsApp Opened" : "WhatsApp"}
+                          </button>
+                        </div>
+                      </div>
                     </motion.div>
                   )}
                 </div>

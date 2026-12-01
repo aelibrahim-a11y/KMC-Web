@@ -1,5 +1,6 @@
 import { motion } from "motion/react";
 import { MessageCircle } from "lucide-react";
+import { WHATSAPP_CHAT_URL } from "@/src/lib/enquiry";
 
 export default function WhatsAppButton() {
   return (
@@ -12,7 +13,7 @@ export default function WhatsAppButton() {
         <span className="text-sm font-bold text-blue tracking-tight">Chat on WhatsApp</span>
       </motion.div>
       <motion.a
-        href="https://wa.me/96176717161"
+        href={WHATSAPP_CHAT_URL}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with KMC on WhatsApp"
