@@ -15,6 +15,7 @@ export default function WhatsAppButton() {
         href="https://wa.me/96176717161"
         target="_blank"
         rel="noopener noreferrer"
+        aria-label="Chat with KMC on WhatsApp"
         className="w-14 h-14 bg-blue rounded-full flex items-center justify-center text-white shadow-2xl hover:scale-110 transition-transform active:scale-95"
         animate={{
           y: [0, -6, 0],

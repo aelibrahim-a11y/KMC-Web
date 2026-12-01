@@ -3,13 +3,14 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
+import { Routes, Route, useLocation } from "react-router-dom";
 import { useEffect, lazy, Suspense } from "react";
 import { AnimatePresence } from "motion/react";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import CustomCursor from "./components/CustomCursor";
 import WhatsAppButton from "./components/WhatsAppButton";
+import { applySeo, getSeo } from "./seo/head";
 
 // Lazy-loaded Pages to significantly improve initial bundle size & mobile performance
 const Home = lazy(() => import("./pages/Home"));
@@ -18,6 +19,7 @@ const Work = lazy(() => import("./pages/Work"));
 const Services = lazy(() => import("./pages/Services"));
 const Sectors = lazy(() => import("./pages/Sectors"));
 const Contact = lazy(() => import("./pages/Contact"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 
 // Minimalist, high-performance loader placeholder for lazy chunks
 function PageLoader() {
@@ -36,10 +38,25 @@ function ScrollToTop() {
   return null;
 }
 
+// Keeps <title>, meta tags and structured data in sync on client-side navigation.
+// The first paint already has the right tags from the prerendered HTML.
+function SeoManager() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    applySeo(getSeo(pathname));
+  }, [pathname]);
+  return null;
+}
+
+/**
+ * The router is supplied by the entry point: BrowserRouter in the browser
+ * (src/main.tsx) and StaticRouter when prerendering (src/entry-server.tsx).
+ */
 export default function App() {
   return (
-    <Router>
+    <>
       <ScrollToTop />
+      <SeoManager />
       <div className="min-h-screen bg-paper flex flex-col">
         <CustomCursor />
         <Header />
@@ -53,6 +70,7 @@ export default function App() {
                 <Route path="/services" element={<Services />} />
                 <Route path="/sectors" element={<Sectors />} />
                 <Route path="/contact" element={<Contact />} />
+                <Route path="*" element={<NotFound />} />
               </Routes>
             </Suspense>
           </AnimatePresence>
@@ -60,6 +78,6 @@ export default function App() {
         <Footer />
         <WhatsAppButton />
       </div>
-    </Router>
+    </>
   );
 }

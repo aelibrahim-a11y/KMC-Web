@@ -29,12 +29,26 @@ Project data for the portfolio modal is located in `/src/pages/Work.tsx`. You ca
 ### Colors
 Brand colors are defined as CSS variables in `/src/index.css` under `@theme`. Modifying these will update the entire site's palette instantly.
 
+## SEO & Static Build
+`npm run build` produces one static HTML file per page (prerendered), each with its own
+title, description, canonical link and structured data, plus `sitemap.xml`.
+
+- **Titles / descriptions:** `src/seo/routes.ts`
+- **Business facts & social profiles:** `src/seo/site.ts`
+- **Adding a page:** add the route in `src/App.tsx`, an entry in `src/seo/routes.ts`,
+  and its source file in `PAGE_SOURCES` inside `scripts/prerender.mjs`
+- **Project ledger:** `public/kmc_projects.csv` is inlined at build time, so rebuild after editing it
+- Full details: `docs/SEO-REPORT.md`
+
 ## Deployment
-This app is ready for deployment to any static hosting or Node.js environment. 
-For Hostinger:
+For Hostinger (static hosting):
 1. `npm install`
 2. `npm run build`
-3. Upload the contents of `dist/` to your public directory (or follow Hostinger's Node.js flow if using a custom server).
+3. Upload the **contents of `dist/`** to `public_html`, including the hidden `.htaccess` file.
+   It maps clean URLs (`/about` → `about.html`), redirects `kmc-lb.com` to `www.kmc-lb.com`
+   and returns a real 404 page for unknown addresses.
+
+`npm start` with `NODE_ENV=production` serves the same `dist/` folder through Node (`server.ts`).
 
 ---
 © Kassem Mansour Co. · Beirut · Lebanon

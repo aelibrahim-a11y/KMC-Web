@@ -4,24 +4,23 @@ import { Search, ChevronDown, ChevronUp, FileSpreadsheet, ShieldCheck, MapPin, H
 import { cn } from "@/src/lib/utils";
 import { parseProjectsCSV, Project, computeProjectStats } from "@/src/utils/projectParser";
 import LebanonMap from "@/src/components/LebanonMap";
+import { BUNDLED_PROJECTS, BUNDLED_STATS } from "@/src/data/projects";
 
 export default function Work() {
-  const [projects, setProjects] = useState<Project[]>([]);
-  const [loading, setLoading] = useState(true);
+  // The ledger bundled at build time is rendered immediately, so the full
+  // project list is in the page HTML for search engines and loads without a spinner.
+  const [projects, setProjects] = useState<Project[]>(BUNDLED_PROJECTS);
+  const [loading, setLoading] = useState(BUNDLED_PROJECTS.length === 0);
   const [error, setError] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedSector, setSelectedSector] = useState("All");
   const [expandedProjectId, setExpandedProjectId] = useState<string | null>(null);
 
   // Statistics derived dynamically
-  const [stats, setStats] = useState({
-    totalCount: 0,
-    totalArea: 0,
-    startYear: 1971,
-    endYear: 2026
-  });
+  const [stats, setStats] = useState(BUNDLED_STATS);
 
   useEffect(() => {
+    // Refresh from the server copy, in case a newer CSV was uploaded without a rebuild.
     fetch("/kmc_projects.csv")
       .then((res) => {
         if (!res.ok) throw new Error("Could not load project log");
@@ -29,14 +28,16 @@ export default function Work() {
       })
       .then((text) => {
         const parsed = parseProjectsCSV(text);
-        setProjects(parsed);
-        const computedStats = computeProjectStats(parsed);
-        setStats(computedStats);
+        if (parsed.length) {
+          setProjects(parsed);
+          setStats(computeProjectStats(parsed));
+        }
         setLoading(false);
       })
       .catch((err) => {
         console.error(err);
-        setError("Unable to retrieve historic ledger file.");
+        // Only an error if there is no bundled ledger to fall back on.
+        if (BUNDLED_PROJECTS.length === 0) setError("Unable to retrieve historic ledger file.");
         setLoading(false);
       });
   }, []);
@@ -93,7 +94,7 @@ export default function Work() {
               <div>
                 <span className="text-[10px] uppercase tracking-widest text-ink-faint font-bold block mb-1 whitespace-nowrap">Total Insulated Area</span>
                 <span className="font-mono text-xl sm:text-2xl md:text-3xl font-bold text-blue whitespace-nowrap block">
-                  {loading ? "..." : `${stats.totalArea.toLocaleString()} m²`}
+                  {loading ? "..." : `${stats.totalArea.toLocaleString("en-US")} m²`}
                 </span>
               </div>
             </div>
@@ -233,7 +234,7 @@ export default function Work() {
                         <div className="md:col-span-2 text-left md:text-right w-full">
                           <span className="font-mono text-xs font-semibold text-ink flex md:block items-center gap-2">
                             <span className="text-[10px] uppercase font-bold text-ink-faint md:hidden">Area:</span>
-                            <span>{project.area_m2 ? `${project.area_m2.toLocaleString()} m²` : "—"}</span>
+                            <span>{project.area_m2 ? `${project.area_m2.toLocaleString("en-US")} m²` : "—"}</span>
                           </span>
                         </div>
 

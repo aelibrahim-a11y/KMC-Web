@@ -79,8 +79,22 @@ ${formData.details || "None provided"}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="bg-paper flex items-center justify-center py-20 px-6 min-h-[80vh]"
+      className="bg-paper flex flex-col items-center justify-center py-20 px-6 min-h-[80vh]"
     >
+      {/* Page heading and direct contact details, visible to visitors and search engines */}
+      <header className="w-full max-w-2xl mb-12 text-center">
+        <h1 className="text-4xl md:text-6xl text-ink mb-6">
+          <span className="eyebrow justify-center mb-6 font-body leading-normal">Waterproofing Consultation · Beirut</span>
+          Start the <span className="italic-accent">conversation.</span>
+        </h1>
+        <p className="text-ink-soft leading-relaxed max-w-xl mx-auto">
+          Tell us about your project in five short steps, or reach Kassem Mansour Co. directly on{" "}
+          <a href="tel:+96176717161" className="text-blue font-bold whitespace-nowrap hover:text-blue-deep transition-colors">+961 76 717 161</a>{" "}
+          or{" "}
+          <a href="mailto:contact@kmc-lb.com" className="text-blue font-bold hover:text-blue-deep transition-colors">contact@kmc-lb.com</a>.
+        </p>
+      </header>
+
       <div className="w-full max-w-2xl bg-white p-8 md:p-16 rounded-sm shadow-2xl border border-blue-mist relative overflow-hidden">
         {/* Progress */}
         {step < 6 && (

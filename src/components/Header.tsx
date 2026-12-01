@@ -52,7 +52,9 @@ export default function Header() {
         <Link to="/" className="flex items-center group">
           <img 
             src="/logo_full.webp" 
-            alt="KMC | Kassem Mansour Co." 
+            alt="KMC | Kassem Mansour Co. waterproofing" 
+            width={1908}
+            height={707}
             className={cn(
               "transition-all duration-500 w-auto object-contain",
               isScrolled ? "h-12 md:h-16" : "h-20 md:h-28 drop-shadow-[0_2px_10px_rgba(31,42,51,0.1)]"
@@ -85,6 +87,7 @@ export default function Header() {
         {/* Mobile Toggle */}
         <button
           className="md:hidden text-ink"
+          aria-label="Open menu"
           onClick={() => setIsMobileMenuOpen(true)}
         >
           <Menu size={28} />
@@ -102,8 +105,8 @@ export default function Header() {
             className="fixed inset-0 z-[200] bg-paper flex flex-col p-8"
           >
             <div className="flex justify-between items-center mb-16">
-              <img src="/logo_full.webp" alt="KMC" className="h-16 w-auto" />
-              <button onClick={() => setIsMobileMenuOpen(false)} className="text-ink">
+              <img src="/logo_full.webp" alt="KMC" width={1908} height={707} className="h-16 w-auto" />
+              <button onClick={() => setIsMobileMenuOpen(false)} aria-label="Close menu" className="text-ink">
                 <X size={32} />
               </button>
             </div>

@@ -22,8 +22,10 @@ export default function Sectors() {
     >
       <section className="pt-24 pb-32">
         <div className="container-custom">
-          <span className="eyebrow mb-8">Sectors</span>
-          <h1 className="text-6xl md:text-8xl text-ink mb-24 max-w-4xl">Where Kassem Mansour Co. <span className="italic-accent">works.</span></h1>
+          <h1 className="text-6xl md:text-8xl text-ink mb-24 max-w-4xl">
+            <span className="eyebrow mb-8 font-body leading-normal">Waterproofing by Sector</span>
+            Where Kassem Mansour Co. <span className="italic-accent">works.</span>
+          </h1>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {sectors.map((sector, i) => (

@@ -1,8 +1,31 @@
+# Kassem Mansour Co. — static hosting rules (Hostinger / Apache / LiteSpeed)
+#
+# Every page is a prerendered HTML file (about.html, work.html, ...).
+# These rules give them clean URLs and make unknown URLs return a real 404.
+
+ErrorDocument 404 /404.html
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
-  RewriteRule ^index\.html$ - [L]
+
+  # 1. One canonical host: kmc-lb.com -> www.kmc-lb.com
+  RewriteCond %{HTTP_HOST} ^kmc-lb\.com$ [NC]
+  RewriteRule ^(.*)$ https://www.kmc-lb.com/$1 [R=301,L]
+
+  # 2. Hide file names: /index.html -> / and /about.html -> /about
+  RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+  RewriteRule ^ / [R=301,L]
+  RewriteCond %{THE_REQUEST} \s/+(?!404\.html)([^.\s?]+)\.html[\s?] [NC]
+  RewriteRule ^ /%1 [R=301,L]
+
+  # 3. No trailing slash: /about/ -> /about
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+  # 4. Clean URL -> prerendered file: /about serves about.html
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule . /index.html [L]
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteRule ^(.+)$ $1.html [L]
 </IfModule>

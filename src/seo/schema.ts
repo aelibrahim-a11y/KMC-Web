@@ -1,0 +1,143 @@
+/**
+ * schema.org structured data (JSON-LD). Only facts that are visibly published
+ * on the site are stated here: no ratings, opening hours or street address.
+ */
+import { SITE, absoluteUrl } from "./site";
+import { ROUTES, type RouteSeo } from "./routes";
+
+const ORG_ID = `${SITE.url}/#organization`;
+const WEBSITE_ID = `${SITE.url}/#website`;
+const FOUNDER_ID = `${SITE.url}/about#founder`;
+
+const organization = () => ({
+  "@type": "ProfessionalService",
+  "@id": ORG_ID,
+  name: SITE.name,
+  alternateName: [SITE.shortName, "KMC Lebanon"],
+  description:
+    "Architect-led waterproofing consultancy and application for institutional, healthcare, banking, commercial and residential buildings in Lebanon.",
+  url: absoluteUrl("/"),
+  logo: absoluteUrl(SITE.logo),
+  image: absoluteUrl(SITE.ogImage),
+  telephone: SITE.phone,
+  email: SITE.email,
+  foundingDate: SITE.foundingYear,
+  founder: { "@id": FOUNDER_ID },
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: SITE.locality,
+    addressCountry: SITE.countryCode,
+  },
+  areaServed: { "@type": "Country", name: SITE.countryName },
+  knowsAbout: [
+    "Waterproofing",
+    "Roof waterproofing",
+    "Basement waterproofing",
+    "Bituminous membranes",
+    "PVC and TPO membranes",
+    "Crystalline waterproofing",
+    "Injection and crack repair",
+    "Leak detection",
+  ],
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "customer service",
+    telephone: SITE.phone,
+    email: SITE.email,
+    areaServed: SITE.countryCode,
+    availableLanguage: ["Arabic", "French", "English"],
+  },
+  ...(SITE.sameAs.length ? { sameAs: [...SITE.sameAs] } : {}),
+});
+
+const founder = () => ({
+  "@type": "Person",
+  "@id": FOUNDER_ID,
+  name: SITE.founderName,
+  honorificPrefix: "Eng.",
+  jobTitle: "Founder & Senior Architect",
+  worksFor: { "@id": ORG_ID },
+  image: absoluteUrl("/founder.webp"),
+  alumniOf: { "@type": "CollegeOrUniversity", name: "Beirut Arab University" },
+  memberOf: { "@type": "Organization", name: "Order of Engineers and Architects, Beirut" },
+  knowsLanguage: ["Arabic", "French", "English"],
+});
+
+const website = () => ({
+  "@type": "WebSite",
+  "@id": WEBSITE_ID,
+  url: absoluteUrl("/"),
+  name: SITE.name,
+  alternateName: SITE.shortName,
+  inLanguage: SITE.language,
+  publisher: { "@id": ORG_ID },
+});
+
+const breadcrumb = (route: RouteSeo) => ({
+  "@type": "BreadcrumbList",
+  "@id": `${absoluteUrl(route.path)}#breadcrumb`,
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+    { "@type": "ListItem", position: 2, name: route.label, item: absoluteUrl(route.path) },
+  ],
+});
+
+/** The three service groups published on /services. */
+const SERVICE_GROUPS = [
+  {
+    name: "Waterproofing Consultancy & Specification",
+    description:
+      "Soil and groundwater analysis, system selection and performance design, technical specification authoring, BOQ and drawing review, and budgetary feasibility studies.",
+  },
+  {
+    name: "Waterproofing Application & Supervision",
+    description:
+      "Certified on-site execution, technical supervision, substrate preparation verification, quality control protocols, and daily site logging and reporting.",
+  },
+  {
+    name: "Leak Diagnosis, Testing & Lifecycle Audits",
+    description:
+      "Forensic failure diagnosis, structural integrity testing, infrared leak detection, preventative stewardship audits, and heritage remediation design.",
+  },
+];
+
+const services = () =>
+  SERVICE_GROUPS.map((s, i) => ({
+    "@type": "Service",
+    "@id": `${absoluteUrl("/services")}#service-${i + 1}`,
+    name: s.name,
+    description: s.description,
+    serviceType: "Waterproofing",
+    provider: { "@id": ORG_ID },
+    areaServed: { "@type": "Country", name: SITE.countryName },
+    url: absoluteUrl("/services"),
+  }));
+
+export function buildJsonLd(route: RouteSeo): Record<string, unknown> | null {
+  if (route.noindex) return null;
+  const isKnown = ROUTES.includes(route);
+  if (!isKnown) return null;
+
+  const pageUrl = absoluteUrl(route.path);
+  const isHome = route.path === "/";
+
+  const page: Record<string, unknown> = {
+    "@type": route.schemaType,
+    "@id": `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: route.title,
+    description: route.description,
+    inLanguage: SITE.language,
+    isPartOf: { "@id": WEBSITE_ID },
+    about: { "@id": ORG_ID },
+    primaryImageOfPage: { "@type": "ImageObject", url: absoluteUrl(SITE.ogImage) },
+    ...(isHome ? {} : { breadcrumb: { "@id": `${pageUrl}#breadcrumb` } }),
+    ...(route.path === "/about" ? { mainEntity: { "@id": FOUNDER_ID } } : {}),
+  };
+
+  const graph: Record<string, unknown>[] = [organization(), founder(), website(), page];
+  if (!isHome) graph.push(breadcrumb(route));
+  if (route.path === "/services") graph.push(...services());
+
+  return { "@context": "https://schema.org", "@graph": graph };
+}
