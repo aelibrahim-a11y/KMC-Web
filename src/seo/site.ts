@@ -22,6 +22,8 @@ export const SITE = {
   ogImage: "/og-image.jpg",
   ogImageWidth: 1200,
   ogImageHeight: 630,
+  /** Google Analytics 4 measurement ID. Empty turns analytics off (see src/lib/analytics.ts). */
+  gaMeasurementId: "G-JBYXBY91NC",
   /** Official social profiles, published as `sameAs` in the structured data. */
   sameAs: [
     "https://www.instagram.com/kmc.lb/",

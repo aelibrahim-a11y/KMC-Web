@@ -219,7 +219,7 @@ export const ROUTES: RouteSeo[] = [
     label: "Privacy notice",
     title: "Privacy Notice | Kassem Mansour Co.",
     description:
-      "The Kassem Mansour Co. website sets no cookies or trackers and keeps nothing you type. How enquiries by email and WhatsApp are handled.",
+      "How the Kassem Mansour Co. website uses Google Analytics, what it never keeps (anything you type), and how enquiries by email and WhatsApp are handled.",
     schemaType: "WebPage",
     noindex: true,
   },

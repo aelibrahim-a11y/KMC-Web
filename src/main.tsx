@@ -3,6 +3,7 @@ import {createRoot, hydrateRoot} from 'react-dom/client';
 import {BrowserRouter} from 'react-router-dom';
 import App from './App.tsx';
 import './index.css';
+import {initAnalytics} from './lib/analytics';
 
 const container = document.getElementById('root')!;
 const app = (
@@ -20,3 +21,6 @@ if (container.hasChildNodes()) {
 } else {
   createRoot(container).render(app);
 }
+
+// Google Analytics: live site only, loaded once the page is idle.
+initAnalytics();

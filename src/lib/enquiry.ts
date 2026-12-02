@@ -6,6 +6,7 @@
  * contact details in src/seo/site.ts.
  */
 import { SITE } from "@/src/seo/site";
+import { trackEnquiry } from "./analytics";
 
 export type SendChannel = "email" | "whatsapp";
 
@@ -29,6 +30,7 @@ export const whatsappUrl = ({ subject, body }: EnquiryMessage) =>
 
 /** Must be called from a click handler, or the browser may block the new tab. */
 export function sendEnquiry(channel: SendChannel, message: EnquiryMessage): void {
+  trackEnquiry(channel === "email" ? "email_click" : "whatsapp_click", "form");
   if (channel === "email") {
     window.location.href = emailUrl(message);
   } else {
