@@ -25,7 +25,7 @@ export const SITE = {
   /** Official social profiles, published as `sameAs` in the structured data. */
   sameAs: [
     "https://www.instagram.com/kmc.lb/",
-    "https://www.facebook.com/profile.php?id=61596774615474",
+    "https://www.facebook.com/kmc.lb1971",
     "https://www.linkedin.com/company/kmc-lb/",
     "https://www.tiktok.com/@kmc.lb",
   ] as string[],
