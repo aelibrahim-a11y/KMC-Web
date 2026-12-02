@@ -1,7 +1,23 @@
 import { Link, useLocation } from "react-router-dom";
+import { SOCIAL_PROFILES } from "@/src/seo/site";
 
 const linkCls = "text-sm text-ink-soft hover:text-blue-ink transition-colors";
 const labelCls = "text-[10px] font-bold uppercase tracking-widest text-ink-mute";
+
+/** KMC's social profiles, as plain text links (names stay in Latin script on both languages). */
+function SocialLinks({ className }: { className: string }) {
+  return (
+    <ul className="flex flex-wrap gap-x-6 gap-y-2" lang="en">
+      {SOCIAL_PROFILES.map((p) => (
+        <li key={p.name}>
+          <a href={p.url} target="_blank" rel="noopener noreferrer me" className={className}>
+            {p.name}
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export default function Footer() {
   const { pathname } = useLocation();
@@ -46,6 +62,7 @@ export default function Footer() {
 
           <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-blue-mist gap-4">
             <p className="text-xs text-ink-mute">© قاسم منصور KMC · بيروت · لبنان · 2026</p>
+            <SocialLinks className="text-xs text-ink-mute hover:text-blue-ink transition-colors" />
             <div className="flex gap-8">
               <Link to="/legal" lang="en" className="text-xs text-ink-mute hover:text-blue-ink transition-colors">Legal</Link>
               <Link to="/privacy" lang="en" className="text-xs text-ink-mute hover:text-blue-ink transition-colors">Privacy</Link>
@@ -98,6 +115,7 @@ export default function Footer() {
           <p className="text-[10px] uppercase tracking-[0.2em] text-ink-mute">
             © Kassem Mansour Co. · Beirut · Lebanon · {romanYear}
           </p>
+          <SocialLinks className="text-[10px] uppercase tracking-[0.2em] text-ink-mute hover:text-blue-ink transition-colors" />
           <div className="flex gap-8">
             <Link to="/legal" className="text-[10px] uppercase tracking-[0.2em] text-ink-mute hover:text-blue-ink transition-colors">Legal</Link>
             <Link to="/privacy" className="text-[10px] uppercase tracking-[0.2em] text-ink-mute hover:text-blue-ink transition-colors">Privacy</Link>

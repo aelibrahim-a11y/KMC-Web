@@ -22,12 +22,22 @@ export const SITE = {
   ogImage: "/og-image.jpg",
   ogImageWidth: 1200,
   ogImageHeight: 630,
-  /**
-   * Official social profiles. Add each URL here once the account is live;
-   * they are published as `sameAs` in the structured data.
-   */
-  sameAs: [] as string[],
+  /** Official social profiles, published as `sameAs` in the structured data. */
+  sameAs: [
+    "https://www.instagram.com/kmc.lb/",
+    "https://www.facebook.com/profile.php?id=61596774615474",
+    "https://www.linkedin.com/company/kmc-lb/",
+    "https://www.tiktok.com/@kmc.lb",
+  ] as string[],
 } as const;
+
+/** The same profiles with display names, for the footer. */
+export const SOCIAL_PROFILES = [
+  { name: "Instagram", url: SITE.sameAs[0] },
+  { name: "Facebook", url: SITE.sameAs[1] },
+  { name: "LinkedIn", url: SITE.sameAs[2] },
+  { name: "TikTok", url: SITE.sameAs[3] },
+];
 
 export const absoluteUrl = (path: string) =>
   `${SITE.url}${path === "/" ? "/" : path}`;
