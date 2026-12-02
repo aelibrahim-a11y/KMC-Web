@@ -9,7 +9,7 @@ export default function Privacy() {
     <PolicyPage
       eyebrow="Privacy"
       title="Privacy notice"
-      intro="What this website collects about you, and what happens to the messages you send us. In short: the website itself keeps nothing you type."
+      intro="What this website collects about you, and what happens to the messages you send us. In short: visits are counted with Google Analytics, and the website itself keeps nothing you type."
       updated="December 2026"
       sections={[
         {
@@ -22,13 +22,26 @@ export default function Privacy() {
           ),
         },
         {
-          heading: "No cookies, analytics or trackers",
+          heading: "Analytics",
           body: (
-            <p>
-              The website does not set cookies, does not use analytics or advertising trackers, and does not
-              store anything you type in your browser. Fonts and images are served from our own website, not
-              from third parties.
-            </p>
+            <>
+              <p>
+                The website uses Google Analytics to count visits and to see which pages and contact buttons
+                people use. This helps us improve the site and see which of our campaigns bring enquiries.
+              </p>
+              <p>
+                Google Analytics sets cookies and records information such as the pages you view, how you
+                reached the site, your approximate location (country or city, not your address), and your
+                device and browser type. When you tap a WhatsApp, call or email button, we record that the
+                button was used, never the content of your message. Google processes this data under its own
+                privacy policy.
+              </p>
+              <p>
+                If your browser sends a &ldquo;Do Not Track&rdquo; signal, the website does not load Google
+                Analytics. The website uses no advertising trackers, does not store anything you type, and
+                serves its fonts and images from our own server.
+              </p>
+            </>
           ),
         },
         {
